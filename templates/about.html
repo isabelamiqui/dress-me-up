@@ -7,6 +7,24 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    
+    <h1>About Dress Me Up</h1>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+    </nav>
+
+    <p>
+        The goal of the Dress Me Up application is to provide a user a way to create outfits based
+        on uploaded images of clothing items. The user can either choose to create their own outfit
+        from clothes of their choice within a virtual closet or ask an AI stylist for suggestions
+        based on what they seek.
+    </p>
+
+    <p>
+        At the moment, this application lacks finished features, so users can only upload photos and
+        attach a description to the clothing item photos. Photos are dynamically displayed provided
+        a user gives a clothing item description and uploads a photo.
+    </p>
+
 </body>
 </html>
