@@ -1,3 +1,4 @@
+import os
 from flask import Flask, render_template, request, redirect, url_for
 from flask_sqlalchemy import SQLAlchemy
 
@@ -6,11 +7,12 @@ app = Flask(__name__)
 
 # Although we are using sqlite for now, we plan to use MySQL when Railway hosts the application.
 # For now, the database does not require a server, a database will be created automatically
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///wardrobe.db'
+app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get("DATABASE_URL", "sqlite:///wardrobe.db")
 db = SQLAlchemy(app)
 
 # Folder where database items will be stored
 upload_folder= 'static/uploads'
+os.makedirs(upload_folder, exist_ok=True)
 
 # A class which represents a clothing item within the database table
 class Item(db.Model):
