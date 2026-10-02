@@ -1,18 +1,274 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Dress Me Up</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-    <h1>Dress Me Up</h1>
-    <nav>
-        <a href="{{ url_for('home') }}">Home</a>
-        <a href="{{ url_for('about') }}">About</a>
-    </nav>
 
     
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap"
+        rel="stylesheet"
+    >
+
+    
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+
+<body>
+
+
+    <header class="navbar">
+
+        
+        <a href="{{ url_for('home') }}" class="logo">
+            Dress Me Up
+        </a>
+
+
+      <nav class="nav-links">
+
+    <a
+        href="{{ url_for('home') }}"
+        class="nav-link active"
+    >
+        Closet
+    </a>
+
+    <a
+        href="#"
+        class="nav-link"
+    >
+        Outfits
+    </a>
+
+    <a
+        href="#"
+        class="nav-link"
+    >
+        AI Stylist
+    </a>
+
+    <a
+        href="{{ url_for('about') }}"
+        class="nav-link"
+    >
+        About
+    </a>
+
+</nav>
+
+
+        <div class="nav-right">
+
+            <!-- Search -->
+            <div class="search-bar">
+
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="text"
+                    placeholder="Search your closet..."
+                >
+
+            </div>
+
+
+            <!-- Upload Clothing -->
+            <!-- Functionality will be added later -->
+            <a
+                href="#"
+                class="upload-button"
+            >
+                <span>+</span>
+                Upload Clothing
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <section class="page-header">
+
+        <h1 class="page-title">
+            My Closet
+        </h1>
+
+        <p class="page-subtitle">
+            Browse your wardrobe and create something you'll love.
+        </p>
+
+    </section>
+
+
+
+    <main class="main-content">
+
+
+        <aside class="sidebar">
+
+            <p class="category-title">
+                Categories
+            </p>
+
+
+            <button class="category active">
+                All Items
+            </button>
+
+            <button class="category">
+                Tops
+            </button>
+
+            <button class="category">
+                Bottoms
+            </button>
+
+            <button class="category">
+                Dresses
+            </button>
+
+            <button class="category">
+                Outerwear
+            </button>
+
+            <button class="category">
+                Shoes
+            </button>
+
+            <button class="category">
+                Accessories
+            </button>
+
+        </aside>
+
+
+        <section class="closet">
+
+            <div class="closet-header">
+
+                <h2 class="section-title">
+                    My Clothing
+                </h2>
+
+                <span class="item-count">
+                    {{ clothes|length }}
+                    item{% if clothes|length != 1 %}s{% endif %}
+                </span>
+
+            </div>
+
+
+            <input
+                type="search"
+                class="closet-search"
+                placeholder="Search items..."
+            >
+
+            <div class="clothing-grid">
+
+                {% if clothes %}
+
+                    {% for item in clothes %}
+
+                        <div class="clothing-card">
+
+                            <img
+                                class="clothing-image"
+                                src="{{ url_for('static', filename='uploads/' + item.image_name) }}"
+                                alt="{{ item.item_name }}"
+                            >
+
+                            <div class="clothing-name">
+                                {{ item.item_name }}
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+
+                {% else %}
+
+                    <div class="empty-closet">
+
+                        <h3>
+                            Your closet is waiting
+                        </h3>
+
+                        <p>
+                            Your clothing pieces will appear here.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+
+        <section class="outfit-builder">
+
+            <div class="builder-header">
+
+                <h2 class="builder-title">
+                    Outfit Builder
+                </h2>
+
+                <button class="clear-button">
+                    Clear All
+                </button>
+
+            </div>
+
+
+            <p class="builder-description">
+                Arrange pieces here to create your look.
+            </p>
+
+
+            <div class="outfit-canvas">
+
+                <div class="outfit-placeholder">
+
+                    <div class="hanger-icon">
+                        ♡
+                    </div>
+
+                    <h3>
+                        Start styling
+                    </h3>
+
+                    <p>
+                        Drag pieces from your closet here to build your outfit.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <button class="save-button">
+                Save Outfit
+            </button>
+
+        </section>
+
+    </main>
+
 </body>
+
 </html>
