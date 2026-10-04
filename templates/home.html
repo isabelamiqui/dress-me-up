@@ -7,7 +7,6 @@
 
     <title>Dress Me Up</title>
 
-    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -16,61 +15,54 @@
         rel="stylesheet"
     >
 
-    
     <link
         rel="stylesheet"
         href="{{ url_for('static', filename='style.css') }}"
     >
 </head>
 
-
 <body>
-
 
     <header class="navbar">
 
-        
         <a href="{{ url_for('home') }}" class="logo">
             Dress Me Up
         </a>
 
+        <nav class="nav-links">
 
-      <nav class="nav-links">
+            <a
+                href="{{ url_for('home') }}"
+                class="nav-link active"
+            >
+                Closet
+            </a>
 
-    <a
-        href="{{ url_for('home') }}"
-        class="nav-link active"
-    >
-        Closet
-    </a>
+            <a
+                href="#"
+                class="nav-link"
+            >
+                Outfits
+            </a>
 
-    <a
-        href="#"
-        class="nav-link"
-    >
-        Outfits
-    </a>
+            <a
+                href="#"
+                class="nav-link"
+            >
+                AI Stylist
+            </a>
 
-    <a
-        href="#"
-        class="nav-link"
-    >
-        AI Stylist
-    </a>
+            <a
+                href="{{ url_for('about') }}"
+                class="nav-link"
+            >
+                About
+            </a>
 
-    <a
-        href="{{ url_for('about') }}"
-        class="nav-link"
-    >
-        About
-    </a>
-
-</nav>
-
+        </nav>
 
         <div class="nav-right">
 
-            <!-- Search -->
             <div class="search-bar">
 
                 <span class="search-icon">⌕</span>
@@ -82,20 +74,108 @@
 
             </div>
 
-
-            <!-- Upload Clothing -->
-            <!-- Functionality will be added later -->
-            <a
-                href="#"
+            <button
+                type="button"
                 class="upload-button"
+                id="openUploadButton"
             >
                 <span>+</span>
                 Upload Clothing
-            </a>
+            </button>
 
         </div>
 
     </header>
+
+
+    <div
+        class="upload-modal"
+        id="uploadModal"
+        aria-hidden="true"
+    >
+
+        <div class="upload-modal-content">
+
+            <button
+                type="button"
+                class="close-modal"
+                id="closeUploadButton"
+                aria-label="Close upload window"
+            >
+                ×
+            </button>
+
+            <h2 class="modal-title">
+                Add Clothing
+            </h2>
+
+            <p class="modal-description">
+                Add a photo and name to keep your closet organized.
+            </p>
+
+            <form
+                action="{{ url_for('home') }}"
+                method="POST"
+                enctype="multipart/form-data"
+                class="upload-form"
+            >
+
+                <div class="form-group">
+
+                    <label for="itemName">
+                        Clothing Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="itemName"
+                        name="itemName"
+                        placeholder="Example: Black sweater"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="imageFile">
+                        Clothing Photo
+                    </label>
+
+                    <input
+                        type="file"
+                        id="imageFile"
+                        name="imageFile"
+                        accept="image/*"
+                        required
+                    >
+
+                </div>
+
+                <div class="upload-actions">
+
+                    <button
+                        type="button"
+                        class="cancel-button"
+                        id="cancelUploadButton"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="submit-upload-button"
+                    >
+                        Add to Closet
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
 
 
     <section class="page-header">
@@ -111,16 +191,13 @@
     </section>
 
 
-
     <main class="main-content">
-
 
         <aside class="sidebar">
 
             <p class="category-title">
                 Categories
             </p>
-
 
             <button class="category active">
                 All Items
@@ -168,7 +245,6 @@
 
             </div>
 
-
             <input
                 type="search"
                 class="closet-search"
@@ -197,7 +273,6 @@
 
                     {% endfor %}
 
-
                 {% else %}
 
                     <div class="empty-closet">
@@ -219,7 +294,6 @@
         </section>
 
 
-
         <section class="outfit-builder">
 
             <div class="builder-header">
@@ -228,17 +302,18 @@
                     Outfit Builder
                 </h2>
 
-                <button class="clear-button">
+                <button
+                    type="button"
+                    class="clear-button"
+                >
                     Clear All
                 </button>
 
             </div>
 
-
             <p class="builder-description">
                 Arrange pieces here to create your look.
             </p>
-
 
             <div class="outfit-canvas">
 
@@ -260,14 +335,58 @@
 
             </div>
 
-
-            <button class="save-button">
+            <button
+                type="button"
+                class="save-button"
+            >
                 Save Outfit
             </button>
 
         </section>
 
     </main>
+
+
+    <script>
+
+        const uploadModal = document.getElementById("uploadModal");
+        const openUploadButton = document.getElementById("openUploadButton");
+        const closeUploadButton = document.getElementById("closeUploadButton");
+        const cancelUploadButton = document.getElementById("cancelUploadButton");
+
+        function openUploadModal() {
+            uploadModal.classList.add("show");
+            uploadModal.setAttribute("aria-hidden", "false");
+        }
+
+        function closeUploadModal() {
+            uploadModal.classList.remove("show");
+            uploadModal.setAttribute("aria-hidden", "true");
+        }
+
+        openUploadButton.addEventListener("click", openUploadModal);
+
+        closeUploadButton.addEventListener("click", closeUploadModal);
+
+        cancelUploadButton.addEventListener("click", closeUploadModal);
+
+        uploadModal.addEventListener("click", function(event) {
+
+            if (event.target === uploadModal) {
+                closeUploadModal();
+            }
+
+        });
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+                closeUploadModal();
+            }
+
+        });
+
+    </script>
 
 </body>
 
