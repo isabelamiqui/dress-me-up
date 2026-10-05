@@ -1,10 +1,4 @@
-# capstone-capstone-project-group-6
-
-# Use pip install flask flask_sqlalchemy first
-# Use python app.py to run app
-
-# Running the Tests 
-We use **pytest** for automated testing. The tests use a temporary in-memory database, so they never change the real `wardrobe.db`.
+# Capstone Project Team 2
 
 1. Install the required libraries (only needed once):
 
@@ -12,7 +6,23 @@ We use **pytest** for automated testing. The tests use a temporary in-memory dat
 pip install flask flask-sqlalchemy pytest
 ```
 
-2. From the project folder, run:
+# Running the Application
+2. In order to run the application, use:
+```
+python app.py
+```
+
+3. Hold ctrl on Windows or command on Mac and click http://127.0.0.1:5000
+
+# Exiting the Application
+4. Hold CTRL + C to exit the application
+
+# Running the Tests 
+We use **pytest** for automated testing. The tests use a temporary in-memory database, so they never change the real `wardrobe.db`.
+
+```
+
+From the project folder, run:
 
 ```
 python -m pytest
