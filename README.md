@@ -20,7 +20,7 @@ python app.py
 # Running the Tests 
 We use **pytest** for automated testing. The tests use a temporary in-memory database, so they never change the real `wardrobe.db`.
 
-```
+
 
 From the project folder, run:
 
