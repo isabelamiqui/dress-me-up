@@ -35,4 +35,5 @@ python -m pytest
 * A clothing item without a photo is not saved, and the page keeps working.
 * A clothing item with a photo is saved to the database.
 
-
+### Disclaimer
+Claude was used to help stylize the application and help figure out how tests would apply to our project
