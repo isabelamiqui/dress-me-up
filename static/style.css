@@ -675,3 +675,14 @@ body {
     }
 
 }
+
+.about-content {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 24px 48px;
+    line-height: 1.7;
+}
+
+.about-content p {
+    margin-bottom: 1.25em;
+}
