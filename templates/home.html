@@ -257,12 +257,19 @@
 
                     {% for item in clothes %}
 
-                        <div class="clothing-card">
-
+                        <div 
+                            class="clothing-card"
+                            draggable="true"
+                            data-item-id="{{ item.id }}"
+                            data-item-name="{{ item.item_name }}"
+                            data-image-src="{{ url_for('static', filename='uploads/' + item.image_name) }}"
+                        >
+            
                             <img
                                 class="clothing-image"
                                 src="{{ url_for('static', filename='uploads/' + item.image_name) }}"
                                 alt="{{ item.item_name }}"
+                                draggable="false"
                             >
 
                             <div class="clothing-name">
@@ -305,6 +312,7 @@
                 <button
                     type="button"
                     class="clear-button"
+                    id="clearOutfitButton"
                 >
                     Clear All
                 </button>
@@ -315,7 +323,7 @@
                 Arrange pieces here to create your look.
             </p>
 
-            <div class="outfit-canvas">
+            <div class="outfit-canvas" id="outfitCanvas">
 
                 <div class="outfit-placeholder">
 
@@ -385,6 +393,163 @@
             }
 
         });
+
+        //Drag and Drop
+
+        const clothingCards = document.querySelectorAll(".clothing-card");
+        const outfitCanvas = document.getElementById("outfitCanvas");
+        const clearOutfitButton = document.getElementById("clearOutfitButton");
+
+        let draggedItem = null;
+
+        clothingCards.forEach(function(card) {
+
+            card.addEventListener("dragstart", function(event) {
+
+                draggedItem = {
+                    id: card.dataset.itemId,
+                    name: card.dataset.itemName,
+                    imageSrc: card.dataset.imageSrc
+                };
+
+                event.dataTransfer.effectAllowed = "copy";
+            });
+
+        });
+
+        outfitCanvas.addEventListener("dragover", function(event) {
+
+            event.preventDefault();
+
+            event.dataTransfer.dropEffect = "copy";
+
+            outfitCanvas.classList.add("drag-over");
+
+        });
+        
+        outfitCanvas.addEventListener("dragleave", function() {
+
+            outfitCanvas.classList.remove("drag-over");
+
+        });
+
+        outfitCanvas.addEventListener("drop", function(event) {
+
+            event.preventDefault();
+
+            outfitCanvas.classList.remove("drag-over");
+
+            if (!draggedItem) {
+                return;
+            }
+
+            const placeholder = outfitCanvas.querySelector(".outfit-placeholder");
+
+            if (placeholder) {
+                placeholder.style.display = "none";
+            }
+
+            const outfitItem = document.createElement("img");
+
+            outfitItem.src = draggedItem.imageSrc;
+            outfitItem.alt = draggedItem.name;
+
+            outfitItem.classList.add("outfit-item");
+
+            outfitItem.dataset.itemId = draggedItem.id;
+            
+            const canvasRect = outfitCanvas.getBoundingClientRect();
+
+            const x = event.clientX - canvasRect.left;
+            const y = event.clientY - canvasRect.top;
+
+            outfitItem.style.left = (x - 60) + "px";
+            outfitItem.style.top = (y - 60) + "px";
+
+            outfitCanvas.appendChild(outfitItem);
+
+             makeItemMovable(outfitItem);
+
+             draggedItem = null
+        });
+
+        function makeItemMovable(item) {
+
+            let isMoving = false;
+            let offsetX = 0;
+            let offsetY = 0;
+
+            item.addEventListener("mousedown", function(event) {
+                    isMoving = true;
+
+                    const itemRect = item.getBoundingClientRect();
+
+                    offsetX = event.clientX - itemRect.left;
+                    offsetY = event.clientY - itemRect.top;
+
+                    item.classList.add("moving");
+
+                    event.preventDefault();
+
+            });
+
+            document.addEventListener("mousemove", function(event) {
+
+                if (!isMoving) {
+                    return;
+                }
+
+
+        const canvasRect = outfitCanvas.getBoundingClientRect();
+        
+        let newX = event.clientX - canvasRect.left - offsetX;
+        let newY = event.clientY - canvasRect.top - offsetY;
+
+         newX = Math.max(
+            0,
+            Math.min(newX, outfitCanvas.clientWidth - item.offsetWidth)
+        );
+
+        newY = Math.max(
+            0,
+            Math.min(newY, outfitCanvas.clientHeight - item.offsetHeight)
+        );
+
+        item.style.left = newX + "px";
+        item.style.top = newY + "px";
+
+    });
+
+    document.addEventListener("mouseup", function() {
+
+        if (isMoving) {
+
+            isMoving = false;
+
+            item.classList.remove("moving");
+
+        }
+
+    });
+
+}
+
+clearOutfitButton.addEventListener("click", function() {
+
+    const outfitItems = outfitCanvas.querySelectorAll(".outfit-item");
+
+    outfitItems.forEach(function(item) {
+        item.remove();
+    });
+
+
+    const placeholder = outfitCanvas.querySelector(".outfit-placeholder");
+
+    if (placeholder) {
+        placeholder.style.display = "block";
+    }
+
+});
 
     </script>
 
