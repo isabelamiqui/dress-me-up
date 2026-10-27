@@ -1,26 +1,35 @@
 import os
 from flask import Flask, render_template, request, redirect, url_for
 from flask_sqlalchemy import SQLAlchemy
+from dotenv import load_dotenv
+from supabase import create_client
+
+load_dotenv()
 
 # Used to initialize the Flask application
 app = Flask(__name__)
 
-# Although we are using sqlite for now, we plan to use MySQL when Railway hosts the application.
-# For now, the database does not require a server, a database will be created automatically
+# Connect to the Supabase database
+# We have an sqlite database to have a database for the tests
 app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get("DATABASE_URL", "sqlite:///wardrobe.db")
 db = SQLAlchemy(app)
 
-# Folder where database items will be stored
-upload_folder= 'static/uploads'
-os.makedirs(upload_folder, exist_ok=True)
+# Connect to Supabase Storage
+supabase = create_client(
+    os.environ.get("SUPABASE_URL"),
+    os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
+)
+
+# Name of the storage bucket
+upload_folder = "clothing-images"
 
 # A class which represents a clothing item within the database table
 class Item(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     item_name = db.Column(db.String(100), nullable=False)
-    image_name = db.Column(db.String(100), nullable=False)
+    image_name = db.Column(db.String(500), nullable=False)
 
-# Used to create the database file alongside the table whenever the app first runs
+# Used to create the table if it does not exist
 with app.app_context():
     db.create_all()
 
@@ -32,11 +41,17 @@ def home():
         uploaded_file = request.files.get("imageFile")
 
         if item_name and uploaded_file and uploaded_file.filename != "":
-            # Used to save the photo into the uploads folder
-            uploaded_file.save(upload_folder + "/" + uploaded_file.filename)
+            # Used to upload the photo to Supabase Storage
+            image_name = uploaded_file.filename
+            supabase.storage.from_(upload_folder).upload(
+                path=image_name,
+                file=uploaded_file.read(),
+                file_options={"content-type": uploaded_file.mimetype}
+            )
 
             # Used to save item information to the database
-            new_item = Item(item_name=item_name, image_name=uploaded_file.filename)
+            image_url = supabase.storage.from_(upload_folder).get_public_url(image_name)
+            new_item = Item(item_name=item_name, image_name=image_url)
             db.session.add(new_item)
             db.session.commit()
 
