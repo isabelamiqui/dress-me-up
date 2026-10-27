@@ -1,3 +1,4 @@
+
 import os
 from flask import Flask, render_template, request, redirect, url_for
 from flask_sqlalchemy import SQLAlchemy
@@ -41,16 +42,37 @@ def home():
         uploaded_file = request.files.get("imageFile")
 
         if item_name and uploaded_file and uploaded_file.filename != "":
-            # Used to upload the photo to Supabase Storage
-            image_name = uploaded_file.filename
-            supabase.storage.from_(upload_folder).upload(
-                path=image_name,
-                file=uploaded_file.read(),
-                file_options={"content-type": uploaded_file.mimetype}
-            )
+            # Upload the photo to Supabase Storage
+            original_name = uploaded_file.filename
+            name, extension = os.path.splitext(original_name)
+            image_name = original_name
+            counter = 1
+
+            while True:
+                try:
+                    uploaded_file.seek(0)
+
+                    supabase.storage.from_(upload_folder).upload(
+                        path=image_name,
+                        file=uploaded_file.read(),
+                        file_options={
+                            "content-type": uploaded_file.mimetype
+                        }
+                    )
+                    break
+
+                except Exception as e:
+                    # Try another filename if the file already exists
+                    if "409" in str(e) or "Duplicate" in str(e):
+                        image_name = f"{name}_{counter}{extension}"
+                        counter += 1
+                    else:
+                        raise
 
             # Used to save item information to the database
-            image_url = supabase.storage.from_(upload_folder).get_public_url(image_name)
+            image_url = supabase.storage.from_(upload_folder).get_public_url(
+                image_name
+            )
             new_item = Item(item_name=item_name, image_name=image_url)
             db.session.add(new_item)
             db.session.commit()
