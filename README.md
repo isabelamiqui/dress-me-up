@@ -39,7 +39,7 @@ python -m pytest
 * A clothing item with a photo is saved to the database.
 
 ## Demonstration Videos
-Development Checkpoint 1 Video Link: https://youtu.be/KQRffg1nC-M
+Development Checkpoint 1 Video Link: https://youtu.be/nW2ewNMkM2I
 
 Note: Timestamps are found in the youtube video description.
 
