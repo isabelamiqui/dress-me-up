@@ -1,5 +1,12 @@
 import os
+import pytest
 os.environ["DATABASE_URL"] = "sqlite://"
+
+# Used to ignore warnings created from Supabase
+pytestmark = [
+    pytest.mark.filterwarnings("ignore:The 'timeout' parameter is deprecated:DeprecationWarning"),
+    pytest.mark.filterwarnings("ignore:The 'verify' parameter is deprecated:DeprecationWarning")
+]
 
 from io import BytesIO
 from unittest.mock import patch
