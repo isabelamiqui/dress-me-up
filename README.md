@@ -1,5 +1,12 @@
 # Capstone Project Team 2
 
+# Accessing Web App
+**Live app:** https://capstone-capstone-project-group-6.onrender.com
+
+The app is hosted on Render and is open to anyone with the link. No login or installation is needed. Open it in any web browser.
+**Note:** Since the application runs on the free tier, it might take about 15 minutes to start up due to inactivity. It will load eventually if stuck at first.
+
+# For running locally
 1. Install the required libraries (only needed once):
 
 ```
@@ -10,7 +17,7 @@ pip install flask flask-sqlalchemy psycopg2-binary python-dotenv pytest supabase
 be created on Supabase as well.
 
 # Running the Application
-3. In order to run the application, use:
+3. In order to run the application locally, use:
 ```
 python app.py
 ```
