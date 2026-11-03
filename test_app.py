@@ -47,8 +47,9 @@ def test_item_with_photo_is_saved():
         "imageFile": (BytesIO(b"fake image content"), "test_shirt.jpg"),
     }
 
-    with patch("app.supabase.storage.from_") as mock_storage:
-        mock_bucket = mock_storage.return_value
+    with patch("services.get_supabase") as mock_get_supabase:
+        mock_supabase = mock_get_supabase.return_value
+        mock_bucket = mock_supabase.storage.from_.return_value
         mock_bucket.get_public_url.return_value = (
             "https://example.supabase.co/storage/v1/object/public/"
             "clothing-images/test_shirt.jpg"
