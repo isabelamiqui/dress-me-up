@@ -686,3 +686,39 @@ body {
 .about-content p {
     margin-bottom: 1.25em;
 }
+
+.clothing-card[draggable="true"] {
+    cursor: grab;
+}
+
+.clothing-card[draggable="true"]:active {
+    cursor: grabbing;
+}
+
+
+.outfit-canvas.drag-over {
+    border: 2px dashed #8a847e;
+    background: #faf9f7;
+}
+
+
+.outfit-item {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    cursor: grab;
+    user-select: none;
+    z-index: 10;
+}
+
+
+.outfit-item:hover {
+    outline: 1px solid #d8d3cd;
+}
+
+
+.outfit-item.moving {
+    cursor: grabbing;
+    z-index: 20;
+}
