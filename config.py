@@ -6,5 +6,5 @@ from dotenv import load_dotenv
 load_dotenv()
 
 class Config:
-    # Uses Supabase IRL, but defaults to local SQLite database if not found.
+    # Uses Supabase URL, but defaults to local SQLite database if not found.
     SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL", "sqlite:///wardrobe.db")
