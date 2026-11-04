@@ -1,4 +1,18 @@
 __pycache__/
 .pytest_cache/
 .coverage
+
+# Environment variables
 .env
+
+# Local database files
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Local uploaded images
+static/uploads/
+
+# VS Code settings
+.vscode/
