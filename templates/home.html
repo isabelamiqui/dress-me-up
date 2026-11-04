@@ -262,12 +262,12 @@
                             draggable="true"
                             data-item-id="{{ item.id }}"
                             data-item-name="{{ item.item_name }}"
-                            data-image-src="{{ url_for('static', filename='uploads/' + item.image_name) }}"
+                            data-image-src="{{ item.image_name }}"
                         >
             
                             <img
                                 class="clothing-image"
-                                src="{{ url_for('static', filename='uploads/' + item.image_name) }}"
+                                src="{{ item.image_name }}"
                                 alt="{{ item.item_name }}"
                                 draggable="false"
                             >
