@@ -2,7 +2,7 @@ from flask import Flask
 
 from config import Config
 from extensions import db
-from models import Item
+from models import Item, Outfit, OutfitItem
 from routes import register_routes
 
 # Used to initialize the Flask application.

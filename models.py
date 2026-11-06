@@ -1,7 +1,28 @@
 from extensions import db
+from datetime import datetime
 
 # A class which represents a clothing item within the database table.
 class Item(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     item_name = db.Column(db.String(100), nullable=False)
     image_name = db.Column(db.String(500), nullable=False)
+
+class Outfit(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
+
+    items = db.relationship(
+        "OutfitItem",
+        backref="outfit",
+        cascade="all, delete-orphan"
+    )
+
+class OutfitItem(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    outfit_id = db.Column(db.Integer, db.ForeignKey("outfit.id"), nullable=False)
+    item_id = db.Column(db.Integer, db.ForeignKey("item.id"), nullable=False)
+    position_x = db.Column(db.Float, nullable=False)
+    position_y = db.Column(db.Float, nullable=False)
+
+    clothing_item = db.relationship("Item")

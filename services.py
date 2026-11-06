@@ -3,7 +3,7 @@ import os
 from supabase import create_client
 
 from extensions import db
-from models import Item
+from models import Item, Outfit, OutfitItem
 
 # Name of the Supabase Storage bucket that holds the clothing photos.
 BUCKET_NAME = "clothing-images"
@@ -60,3 +60,28 @@ def add_item(item_name, uploaded_file):
 # Function to retrieve all items from the database.
 def get_all_items():
     return Item.query.all()
+
+# Function to save an outfit and its clothing items to the database.
+def save_outfit(outfit_name, outfit_items):
+    new_outfit = Outfit(name=outfit_name)
+
+    db.session.add(new_outfit)
+    db.session.flush()
+
+    for item in outfit_items:
+        outfit_item = OutfitItem(
+            outfit_id=new_outfit.id,
+            item_id=item["item_id"],
+            position_x=item["position_x"],
+            position_y=item["position_y"]
+        )
+
+        db.session.add(outfit_item)
+
+    db.session.commit()
+
+    return new_outfit
+
+# Function to retrieve all saved outfits.
+def get_all_outfits():
+    return Outfit.query.order_by(Outfit.created_at.desc()).all()
