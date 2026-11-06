@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Saved Outfits | Dress Me Up</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <a href="{{ url_for('home') }}" class="logo">
+            Dress Me Up
+        </a>
+
+        <nav class="nav-links">
+
+            <a href="{{ url_for('home') }}" class="nav-link">
+                Closet
+            </a>
+
+            <a href="{{ url_for('saved_outfits') }}" class="nav-link active">
+                Outfits
+            </a>
+
+            <a href="#" class="nav-link">
+                AI Stylist
+            </a>
+
+            <a href="{{ url_for('about') }}" class="nav-link">
+                About
+            </a>
+
+        </nav>
+
+    </header>
+
+    <!-- Page Heading -->
+    <section class="page-header">
+
+        <h1 class="page-title">
+            Saved Outfits
+        </h1>
+
+        <p class="page-subtitle">
+            View and revisit your favorite outfit creations.
+        </p>
+
+    </section>
+
+    <!-- Saved Outfits -->
+    <main class="saved-outfits-container">
+
+        {% if outfits %}
+
+            <div class="saved-outfits-grid">
+
+                {% for outfit in outfits %}
+
+                    <div class="saved-outfit-card">
+
+                        <div class="saved-outfit-preview">
+
+                            {% for outfit_item in outfit.items %}
+
+                                <img
+                                    src="{{ outfit_item.clothing_item.image_name }}"
+                                    alt="{{ outfit_item.clothing_item.item_name }}"
+                                    class="saved-outfit-image"
+                                >
+
+                            {% endfor %}
+
+                        </div>
+
+                        <div class="saved-outfit-info">
+
+                            <h3>
+                                {{ outfit.name }}
+                            </h3>
+
+                            <p>
+                                {{ outfit.items|length }}
+                                clothing item{% if outfit.items|length != 1 %}s{% endif %}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-outfits">
+
+                <h2>No saved outfits yet ♡</h2>
+
+                <p>
+                    Start creating outfits in your closet and save your favorites here!
+                </p>
+
+                <a href="{{ url_for('home') }}" class="create-outfit-link">
+                    Go to Outfit Builder
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

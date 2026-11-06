@@ -722,3 +722,125 @@ body {
     cursor: grabbing;
     z-index: 20;
 }
+
+
+/* Saved Outfits Page */
+
+.saved-outfits-container {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 10px 40px 50px;
+}
+
+.saved-outfits-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.saved-outfit-card {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e5e2dd;
+    border-radius: 7px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.saved-outfit-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 18px rgba(47, 44, 41, 0.08);
+}
+
+.saved-outfit-preview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 250px;
+    padding: 15px;
+    background: #f7f6f3;
+}
+
+.saved-outfit-image {
+    width: 45%;
+    height: 140px;
+    object-fit: contain;
+}
+
+.saved-outfit-info {
+    padding: 13px 15px;
+    border-top: 1px solid #eeeae5;
+}
+
+.saved-outfit-info h3 {
+    color: #2f2c29;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.saved-outfit-info p {
+    margin-top: 5px;
+    color: #99938d;
+    font-size: 13px;
+}
+
+.empty-outfits {
+    padding: 80px 25px;
+    background: #ffffff;
+    border: 1px solid #e5e2dd;
+    text-align: center;
+}
+
+.empty-outfits h2 {
+    color: #2f2c29;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 28px;
+    font-weight: 500;
+}
+
+.empty-outfits p {
+    margin-top: 10px;
+    color: #8a847e;
+    font-size: 14px;
+}
+
+.create-outfit-link {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 11px 20px;
+    background: #2f2c29;
+    border-radius: 5px;
+    color: #ffffff;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.create-outfit-link:hover {
+    background: #4a4642;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 1100px) {
+    .saved-outfits-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 750px) {
+    .saved-outfits-container {
+        padding: 10px 25px 35px;
+    }
+
+    .saved-outfits-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .saved-outfits-grid {
+        grid-template-columns: 1fr;
+    }
+}

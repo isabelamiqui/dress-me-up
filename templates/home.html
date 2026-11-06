@@ -39,7 +39,7 @@
             </a>
 
             <a
-                href="#"
+                href="{{ url_for('saved_outfits') }}"
                 class="nav-link"
             >
                 Outfits
@@ -346,6 +346,7 @@
             <button
                 type="button"
                 class="save-button"
+                id="saveOutfitButton"
             >
                 Save Outfit
             </button>
@@ -551,6 +552,63 @@ clearOutfitButton.addEventListener("click", function() {
 
 });
 
+// Save Outfit
+const saveOutfitButton = document.getElementById("saveOutfitButton");
+
+saveOutfitButton.addEventListener("click", async function() {
+
+    const outfitName = prompt("What would you like to name this outfit?");
+
+    if (!outfitName || outfitName.trim() === "") {
+        return;
+    }
+
+    const outfitItems = outfitCanvas.querySelectorAll(".outfit-item");
+
+    if (outfitItems.length === 0) {
+        alert("Please add clothing items before saving an outfit.");
+        return;
+    }
+
+    const items = Array.from(outfitItems).map(function(item) {
+
+        return {
+            item_id: parseInt(item.dataset.itemId),
+            position_x: parseFloat(item.style.left),
+            position_y: parseFloat(item.style.top)
+        };
+
+    });
+
+    try {
+
+        const response = await fetch("/save-outfit", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name: outfitName.trim(),
+                items: items
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Unable to save outfit.");
+        }
+
+        alert("Outfit saved successfully!");
+
+    } catch (error) {
+
+        console.error("Error saving outfit:", error);
+        alert("Something went wrong while saving your outfit.");
+
+    }
+
+});
     </script>
 
 </body>
