@@ -40,7 +40,6 @@ python -m pytest
 ### What the tests check
 
 **Closet (`test_app.py`)**
-
 * The home page loads successfully.
 * The About page loads and shows "About Dress Me Up".
 * When the closet is empty, the home page shows the message "Your closet is waiting"

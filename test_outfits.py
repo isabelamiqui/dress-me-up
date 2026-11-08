@@ -150,7 +150,7 @@ def test_saved_outfits_page_lists_the_outfit_and_its_clothing(client):
     assert 'alt="Denim Jacket"' in html
     assert 'src="https://example.com/jacket.jpg"' in html
 
-# Integration test for a user building an outfit, saving it, and then seeing it on the saved outfits page.
+# Integration test for a user building an outfit, saving it, and then seeing it on the saved outfits page. There is also a check for positions saved in the database.
 def test_full_outfit_workflow(client):
     shirt = make_item("White Shirt", "https://example.com/shirt.jpg")
     jeans = make_item("Blue Jeans", "https://example.com/jeans.jpg")
