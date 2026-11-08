@@ -7,7 +7,6 @@ from models import Item, Outfit, OutfitItem
 
 # Helper functions to help the tests create items and outfits without going through the web interface.
 def make_item(name="Black Sweater", url="https://example.com/sweater.jpg"):
-    """Put a clothing item straight into the database (skips the photo upload)."""
     with app.app_context():
         item = Item(item_name=name, image_name=url)
         db.session.add(item)
@@ -15,7 +14,6 @@ def make_item(name="Black Sweater", url="https://example.com/sweater.jpg"):
         return item.id
 
 def entry(item_id, x=10, y=20):
-    """One clothing piece placed on the outfit canvas, like the page sends it."""
     return {"item_id": item_id, "position_x": x, "position_y": y}
 
 # Unit tests for the outfit builder and saved outfits pages.
