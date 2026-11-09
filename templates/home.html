@@ -177,6 +177,73 @@
 
     </div>
 
+    <div
+        class="upload-modal"
+        id="outfitNameModal"
+        aria-hidden="true"
+    >
+
+        <div class="upload-modal-content">
+
+            <button
+                type="button"
+                class="close-modal"
+                id="closeOutfitNameButton"
+                aria-label="Close outfit name window"
+            >
+                ×
+            </button>
+
+            <h2 class="modal-title">
+                Save Outfit
+            </h2>
+
+            <p class="modal-description">
+                Give your outfit a name so you can find it later.
+            </p>
+
+            <form id="outfitNameForm" class="upload-form">
+
+                <div class="form-group">
+
+                    <label for="outfitName">
+                        Outfit Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="outfitName"
+                        placeholder="Example: Weekend look"
+                        required
+                    >
+
+                </div>
+
+                <div class="upload-actions">
+
+                    <button
+                        type="button"
+                        class="cancel-button"
+                        id="cancelOutfitNameButton"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="submit-upload-button"
+                    >
+                        Save Outfit
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
 
     <section class="page-header">
 
@@ -362,6 +429,11 @@
         const openUploadButton = document.getElementById("openUploadButton");
         const closeUploadButton = document.getElementById("closeUploadButton");
         const cancelUploadButton = document.getElementById("cancelUploadButton");
+        const outfitNameModal = document.getElementById("outfitNameModal");
+        const outfitNameForm = document.getElementById("outfitNameForm");
+        const outfitNameInput = document.getElementById("outfitName");
+        const closeOutfitNameButton = document.getElementById("closeOutfitNameButton");
+        const cancelOutfitNameButton = document.getElementById("cancelOutfitNameButton");
 
         function openUploadModal() {
             uploadModal.classList.add("show");
@@ -387,10 +459,32 @@
 
         });
 
+        function openOutfitNameModal() {
+            outfitNameModal.classList.add("show");
+            outfitNameModal.setAttribute("aria-hidden", "false");
+            outfitNameInput.focus();
+        }
+
+        function closeOutfitNameModal() {
+            outfitNameModal.classList.remove("show");
+            outfitNameModal.setAttribute("aria-hidden", "true");
+            outfitNameForm.reset();
+        }
+
+        closeOutfitNameButton.addEventListener("click", closeOutfitNameModal);
+        cancelOutfitNameButton.addEventListener("click", closeOutfitNameModal);
+
+        outfitNameModal.addEventListener("click", function(event) {
+            if (event.target === outfitNameModal) {
+                closeOutfitNameModal();
+            }
+        });
+
         document.addEventListener("keydown", function(event) {
 
             if (event.key === "Escape") {
                 closeUploadModal();
+                closeOutfitNameModal();
             }
 
         });
@@ -555,14 +649,7 @@ clearOutfitButton.addEventListener("click", function() {
 // Save Outfit
 const saveOutfitButton = document.getElementById("saveOutfitButton");
 
-saveOutfitButton.addEventListener("click", async function() {
-
-    const outfitName = prompt("What would you like to name this outfit?");
-
-    if (!outfitName || outfitName.trim() === "") {
-        return;
-    }
-
+async function saveOutfit(outfitName) {
     const outfitItems = outfitCanvas.querySelectorAll(".outfit-item");
 
     if (outfitItems.length === 0) {
@@ -607,6 +694,30 @@ saveOutfitButton.addEventListener("click", async function() {
         alert("Something went wrong while saving your outfit.");
 
     }
+}
+
+saveOutfitButton.addEventListener("click", function() {
+    const outfitItems = outfitCanvas.querySelectorAll(".outfit-item");
+
+    if (outfitItems.length === 0) {
+        alert("Please add clothing items before saving an outfit.");
+        return;
+    }
+
+    openOutfitNameModal();
+});
+
+outfitNameForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const outfitName = outfitNameInput.value.trim();
+
+    if (!outfitName) {
+        return;
+    }
+
+    closeOutfitNameModal();
+    saveOutfit(outfitName);
 
 });
     </script>
