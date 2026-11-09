@@ -1,17 +1,29 @@
 from extensions import db
 from datetime import datetime
+from flask_login import UserMixin
+
+# A class which represents a user account.
+class User(UserMixin, db.Model):
+    __tablename__ = "users"
+
+    id = db.Column(db.Integer, primary_key=True)
+    email = db.Column(db.String(120), unique=True, nullable=False)
+    name = db.Column(db.String(100), nullable=False)
+    password_hash = db.Column(db.String(256), nullable=False)
 
 # A class which represents a clothing item within the database table.
 class Item(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     item_name = db.Column(db.String(100), nullable=False)
     image_name = db.Column(db.String(500), nullable=False)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
 
 class Outfit(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
     created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
-
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+    
     items = db.relationship(
         "OutfitItem",
         backref="outfit",
