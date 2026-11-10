@@ -3,7 +3,9 @@ import os
 from supabase import create_client
 
 from extensions import db
-from models import Item, Outfit, OutfitItem
+from werkzeug.security import generate_password_hash, check_password_hash
+
+from models import Item, Outfit, OutfitItem, User
 
 # Name of the Supabase Storage bucket that holds the clothing photos.
 BUCKET_NAME = "clothing-images"
@@ -85,3 +87,27 @@ def save_outfit(outfit_name, outfit_items):
 # Function to retrieve all saved outfits.
 def get_all_outfits():
     return Outfit.query.order_by(Outfit.created_at.desc()).all()
+
+def register_user(email, name, password):
+    existing_user = User.query.filter_by(email=email).first()
+    if existing_user:
+        raise ValueError("This email is already in use")
+
+    new_user = User(
+        email=email,
+        name=name,
+        password_hash=generate_password_hash(password)
+    )
+    db.session.add(new_user)
+    db.session.commit()
+
+    return new_user
+
+# Function to check an email and password. Returns the user if they are correct.
+def authenticate_user(email, password):
+    user = User.query.filter_by(email=email).first()
+
+    if not user or not check_password_hash(user.password_hash, password):
+        raise ValueError("Invalid email or password")
+
+    return user

@@ -1,4 +1,5 @@
-from flask import render_template, request, redirect, url_for
+from flask import render_template, request, redirect, url_for, flash
+from flask_login import login_user, logout_user, login_required
 
 import services
 
@@ -57,3 +58,58 @@ def register_routes(app):
             from extensions import db
             db.session.rollback()
             return {"error": str(e)}, 500
+
+    # Registration page
+    @app.route("/register", methods=["GET", "POST"])
+    def register():
+        if request.method == "GET":
+            return render_template("register.html")
+
+        email = request.form.get("email", "").strip().lower()
+        name = request.form.get("name", "").strip()
+        password = request.form.get("password", "")
+        confirm_password = request.form.get("confirm_password", "")
+
+        try:
+            if not email or not name or not password:
+                raise ValueError("All fields are required")
+            if "@" not in email:
+                raise ValueError("Please enter a valid email")
+            if len(password) < 8:
+                raise ValueError("Password must be at least 8 characters")
+            if password != confirm_password:
+                raise ValueError("Passwords do not match")
+
+            services.register_user(email, name, password)
+            flash("Account created! Please log in.", "success")
+            return redirect(url_for("login"))
+
+        except ValueError as e: 
+            flash(str(e), "error")
+            return render_template("register.html", email=email, name=name)
+
+    # Login page
+    @app.route("/login", methods=["GET", "POST"])
+    def login():
+        if request.method == "GET":
+            return render_template("login.html")
+
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+
+        try:
+            user = services.authenticate_user(email, password)
+            login_user(user)
+            return redirect(url_for("home"))
+
+        except ValueError as e:
+            flash(str(e), "error")
+            return render_template("login.html", email=email)
+
+    # Logout
+    @app.route("/logout")
+    @login_required
+    def logout():
+        logout_user()
+        flash("You have been logged out.", "success")
+        return redirect(url_for("login"))
