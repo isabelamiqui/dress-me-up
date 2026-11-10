@@ -1,10 +1,9 @@
 import os
 
 from supabase import create_client
-
-from extensions import db
 from werkzeug.security import generate_password_hash, check_password_hash
 
+from extensions import db
 from models import Item, Outfit, OutfitItem, User
 
 # Name of the Supabase Storage bucket that holds the clothing photos.
@@ -49,28 +48,32 @@ def upload_image(uploaded_file):
 
     return supabase.storage.from_(BUCKET_NAME).get_public_url(image_name)
 
-# Functions to add and retrieve items from the database.
-def add_item(item_name, uploaded_file):
+# Function to add a clothing item that belongs to one user.
+def add_item(item_name, uploaded_file, user_id):
     image_url = upload_image(uploaded_file)
 
-    new_item = Item(item_name=item_name, image_name=image_url)
+    new_item = Item(item_name=item_name, image_name=image_url, user_id=user_id)
     db.session.add(new_item)
     db.session.commit()
 
     return new_item
 
-# Function to retrieve all items from the database.
-def get_all_items():
-    return Item.query.all()
+# Functions to retrieve only the items that belong to one user.
+def get_all_items(user_id):
+    return Item.query.filter_by(user_id=user_id).all()
 
 # Function to save an outfit and its clothing items to the database.
-def save_outfit(outfit_name, outfit_items):
-    new_outfit = Outfit(name=outfit_name)
+def save_outfit(outfit_name, outfit_items, user_id):
+    new_outfit = Outfit(name=outfit_name, user_id=user_id)
 
     db.session.add(new_outfit)
     db.session.flush()
 
     for item in outfit_items:
+        owned_item = Item.query.filter_by(id=item["item_id"], user_id=user_id).first()
+        if not owned_item:
+            raise ValueError("You can only use items from your own closet.")
+
         outfit_item = OutfitItem(
             outfit_id=new_outfit.id,
             item_id=item["item_id"],
@@ -84,9 +87,9 @@ def save_outfit(outfit_name, outfit_items):
 
     return new_outfit
 
-# Function to retrieve all saved outfits.
-def get_all_outfits():
-    return Outfit.query.order_by(Outfit.created_at.desc()).all()
+# Function to retrieve only the outfits that belong to one user.
+def get_all_outfits(user_id):
+    return Outfit.query.filter_by(user_id=user_id).order_by(Outfit.created_at.desc()).all()
 
 def register_user(email, name, password):
     existing_user = User.query.filter_by(email=email).first()
