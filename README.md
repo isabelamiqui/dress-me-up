@@ -10,7 +10,7 @@ The app is hosted on Render and is open to anyone with the link. No login or ins
 1. Install the required libraries (only needed once):
 
 ```
-pip install flask flask-sqlalchemy psycopg2-binary python-dotenv pytest supabase flask-login
+pip install -r requirements.txt
 ```
 
 2. Make sure to follow the .env.example file in order to set up Supabase database, a storage bucket called "clothing-images" should
@@ -40,6 +40,13 @@ python -m pytest
 ### What the tests check
 
 **Closet (`test_app.py`)**
+* User is registered to the application correctly.
+* User cannot be registered if invalid information is entered.
+* User can login with the correct information.
+* User cannot login with the incorrect information.
+* User cannot access home page unless they are logged in.
+* Logout should return user to login page.
+* User cannot access another user's clothing.
 * The home page loads successfully.
 * The About page loads and shows "About Dress Me Up".
 * When the closet is empty, the home page shows the message "Your closet is waiting"

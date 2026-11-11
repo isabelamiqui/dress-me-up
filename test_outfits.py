@@ -2,8 +2,14 @@
 from datetime import datetime
 
 import services
+import pytest
 from app import app, db
 from models import Item, Outfit, OutfitItem
+
+# Filters out warnings caused by Supabase and SQLAlchemy deprecations.
+pytestmark = pytest.mark.filterwarnings(
+    "ignore:datetime\\.datetime\\.utcnow\\(\\) is deprecated:DeprecationWarning:sqlalchemy\\.sql\\.schema"
+)
 
 # Helper functions to help the tests create items and outfits without going through the web interface.
 def make_item(user_id, name="Black Sweater", url="https://example.com/sweater.jpg"):
