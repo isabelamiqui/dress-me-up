@@ -10,7 +10,7 @@ The app is hosted on Render and is open to anyone with the link. No login or ins
 1. Install the required libraries (only needed once):
 
 ```
-pip install flask flask-sqlalchemy psycopg2-binary python-dotenv pytest supabase
+pip install flask flask-sqlalchemy psycopg2-binary python-dotenv pytest supabase flask-login
 ```
 
 2. Make sure to follow the .env.example file in order to set up Supabase database, a storage bucket called "clothing-images" should
