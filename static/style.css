@@ -246,6 +246,29 @@ body {
     font-weight: 400;
 }
 
+.logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 14px;
+    background: #ffffff;
+    border: 1px solid #d8d3cd;
+    border-radius: 6px;
+    color: #5f5953;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.logout-button:hover {
+    background: #f7f6f3;
+    color: #2f2c29;
+}
+
 .upload-modal {
     position: fixed;
     top: 0;
