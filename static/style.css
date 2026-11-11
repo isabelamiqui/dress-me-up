@@ -11,6 +11,120 @@ body {
     min-height: 100vh;
 }
 
+.auth-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 32px 20px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 44px;
+    background: #ffffff;
+    border: 1px solid #e3e0db;
+    box-shadow: 0 15px 45px rgba(47, 44, 41, 0.1);
+}
+
+.auth-logo {
+    display: block;
+    margin-bottom: 26px;
+    color: #2f2c29;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 26px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+}
+
+.auth-card h1 {
+    margin-bottom: 28px;
+    color: #2f2c29;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 32px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.auth-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #4b4743;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.auth-field input {
+    width: 100%;
+    padding: 11px 12px;
+    background: #ffffff;
+    border: 1px solid #dcd8d2;
+    border-radius: 5px;
+    outline: none;
+    color: #2f2c29;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 14px;
+}
+
+.auth-field input:focus {
+    border-color: #a9a39c;
+}
+
+.auth-submit {
+    width: 100%;
+    margin-top: 5px;
+    padding: 11px 18px;
+    background: #2f2c29;
+    border: 1px solid #2f2c29;
+    border-radius: 5px;
+    color: #ffffff;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.auth-submit:hover {
+    background: #4a4642;
+}
+
+.auth-footer {
+    margin-top: 25px;
+    color: #77716b;
+    font-size: 14px;
+    text-align: center;
+}
+
+.auth-footer a {
+    color: #2f2c29;
+    font-weight: 600;
+}
+
+.flash {
+    margin-bottom: 18px;
+    padding: 10px 12px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.flash-error {
+    background: #fbeceb;
+    color: #9c3d38;
+}
+
+.flash-success {
+    background: #edf7ef;
+    color: #397047;
+}
+
 .navbar {
     display: flex;
     align-items: center;
