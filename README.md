@@ -74,7 +74,7 @@ Development Checkpoint 1 Video Link: https://youtu.be/nW2ewNMkM2I
 
 Development Checkpoint 2 Video Link: 
 
-Note: Timestamps are found in the youtube video description.
+Note: Timestamps are found in the youtube videos description.
 
 ## Disclaimer
 Claude was used to help stylize the application and help figure out how tests would apply to our project.
