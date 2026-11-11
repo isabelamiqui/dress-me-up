@@ -72,7 +72,7 @@ python -m pytest
 ## Demonstration Videos
 Development Checkpoint 1 Video Link: https://youtu.be/nW2ewNMkM2I
 
-Development Checkpoint 2 Video Link: 
+Development Checkpoint 2 Video Link: https://youtu.be/kdhmdWwFE00
 
 Note: Timestamps are found in the youtube videos description.
 
