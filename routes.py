@@ -1,3 +1,5 @@
+import re
+
 from flask import render_template, request, redirect, url_for, flash
 from flask_login import login_user, logout_user, login_required, current_user
 
@@ -13,6 +15,10 @@ def register_routes(app):
             item_name = request.form.get("itemName")
             uploaded_file = request.files.get("imageFile")
             clothing_type = request.form.get("clothingType")
+            color = request.form.get("color")
+            pattern = request.form.get("pattern")
+            formality = request.form.get("formality")
+            season = request.form.get("season")
 
 
             if item_name and uploaded_file and uploaded_file.filename != "":
@@ -20,7 +26,11 @@ def register_routes(app):
                     item_name,
                     uploaded_file,
                     current_user.id,
-                    clothing_type
+                    clothing_type,
+                    color,
+                    pattern,
+                    formality,
+                    season
                 )
 
             return redirect(url_for("home"))
@@ -88,7 +98,7 @@ def register_routes(app):
         try:
             if not email or not name or not password:
                 raise ValueError("All fields are required")
-            if "@" not in email:
+            if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email):
                 raise ValueError("Please enter a valid email")
             if len(password) < 8:
                 raise ValueError("Password must be at least 8 characters")

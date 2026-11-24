@@ -15,6 +15,73 @@ from io import BytesIO
 from unittest.mock import patch
 from app import app, db, Item
 from models import User
+import services
+
+# Unit test for checking that a categorized item is saved to the database.
+def add_categorized_item(user_id, **categories):
+    with patch("services.upload_image", return_value="https://example.com/item.jpg"):
+        return services.add_item(
+            "Test Clothing",
+            BytesIO(b"fake image content"),
+            user_id,
+            categories.get("clothing_type"),
+            categories.get("color"),
+            categories.get("pattern"),
+            categories.get("formality"),
+            categories.get("season"),
+        )
+
+# Unit test for checking that each category is saved correctly when adding a categorized item.
+def test_add_item_saves_clothing_type(test_user):
+    with app.app_context():
+        item = add_categorized_item(test_user, clothing_type="Tops")
+        assert item.clothing_type == "Tops"
+
+# Unit test for checking that colors are saved correctly when adding a categorized item.
+def test_add_item_saves_color(test_user):
+    with app.app_context():
+        item = add_categorized_item(test_user, color="Blue")
+        assert item.color == "Blue"
+
+# Unit test for checking that patterns are saved correctly when adding a categorized item.
+def test_add_item_saves_pattern(test_user):
+    with app.app_context():
+        item = add_categorized_item(test_user, pattern="Striped")
+        assert item.pattern == "Striped"
+
+# Unit test for checking that formality is saved correctly when adding a categorized item.
+def test_add_item_saves_formality(test_user):
+    with app.app_context():
+        item = add_categorized_item(test_user, formality="Business Casual")
+        assert item.formality == "Business Casual"
+
+# Unit test for checking that seasons are saved correctly when adding a categorized item.
+def test_add_item_saves_season(test_user):
+    with app.app_context():
+        item = add_categorized_item(test_user, season="Winter")
+        assert item.season == "Winter"
+
+# Integration test for checking that all category values are saved together when adding a categorized item.
+def test_add_item_keeps_all_category_values_together(test_user):
+    with app.app_context():
+        item = add_categorized_item(
+            test_user,
+            clothing_type="Outerwear",
+            color="Black",
+            pattern="Plaid",
+            formality="Casual",
+            season="Fall",
+        )
+
+        saved_item = db.session.get(Item, item.id)
+        assert (
+            saved_item.clothing_type,
+            saved_item.color,
+            saved_item.pattern,
+            saved_item.formality,
+            saved_item.season,
+        ) == ("Outerwear", "Black", "Plaid", "Casual", "Fall")
+
 
 # Tests used for login, registration, and authentication.
 def test_registration_creates_a_user(client):
@@ -48,6 +115,88 @@ def test_registration_rejects_invalid_data(client):
 
     with app.app_context():
         assert User.query.count() == 0
+
+# Unit test for checking that a valid email format is accepted during registration.
+def test_registration_accepts_valid_email_format(client):
+    response = client.post("/register", data={
+        "name": "Valid Email User",
+        "email": "  Valid.User@Example.COM  ",
+        "password": "password123",
+        "confirm_password": "password123",
+    })
+
+    assert response.status_code == 302
+    with app.app_context():
+        user = User.query.filter_by(email="valid.user@example.com").one()
+        assert user.name == "Valid Email User"
+
+# Unit test to check that an email gets rejected if it doesn't have a domain suffix.
+def test_registration_rejects_email_without_domain_suffix(client):
+    response = client.post("/register", data={
+        "name": "Invalid Email",
+        "email": "student@example",
+        "password": "password123",
+        "confirm_password": "password123",
+    })
+
+    assert response.status_code == 200
+    assert b"Please enter a valid email" in response.data
+
+# Unit test for checking that a password has exactly eight characters to meet the minimum length requirement.
+def test_registration_accepts_password_at_minimum_length(client):
+    response = client.post("/register", data={
+        "name": "Eight Char",
+        "email": "eight@example.com",
+        "password": "12345678",
+        "confirm_password": "12345678",
+    })
+
+    assert response.status_code == 302
+    with app.app_context():
+        assert User.query.filter_by(email="eight@example.com").count() == 1
+
+# Unit test for checking that a password below the minimum length is rejected during registration.
+def test_registration_rejects_password_below_minimum_length(client):
+    response = client.post("/register", data={
+        "name": "Short Password",
+        "email": "short@example.com",
+        "password": "1234567",
+        "confirm_password": "1234567",
+    })
+
+    assert response.status_code == 200
+    assert b"Password must be at least 8 characters" in response.data
+    with app.app_context():
+        assert User.query.filter_by(email="short@example.com").first() is None
+
+# Unit test for checking that mismatched passwords are rejected during registration.
+def test_registration_rejects_mismatched_passwords(client):
+    response = client.post("/register", data={
+        "name": "Mismatch",
+        "email": "mismatch@example.com",
+        "password": "password123",
+        "confirm_password": "password456",
+    })
+
+    assert response.status_code == 200
+    assert b"Passwords do not match" in response.data
+    with app.app_context():
+        assert User.query.filter_by(email="mismatch@example.com").first() is None
+
+# Unit test for checking that duplicate emails are rejected during registration.
+def test_registration_rejects_duplicate_email(client):
+    registration = {
+        "name": "Duplicate",
+        "email": "duplicate@example.com",
+        "password": "password123",
+        "confirm_password": "password123",
+    }
+    assert client.post("/register", data=registration).status_code == 302
+
+    response = client.post("/register", data=registration)
+
+    assert response.status_code == 200
+    assert b"This email is already in use" in response.data
 
 # Tests used for making sure that the login page only accepts valid credentials.
 def test_login_accepts_valid_credentials(client, test_user):
