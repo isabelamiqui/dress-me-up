@@ -49,13 +49,17 @@ def upload_image(uploaded_file):
     return supabase.storage.from_(BUCKET_NAME).get_public_url(image_name)
 
 # Function to add a clothing item that belongs to one user.
-def add_item(item_name, uploaded_file, user_id):
+def add_item(item_name, uploaded_file, user_id, clothing_type):
     image_url = upload_image(uploaded_file)
 
-    new_item = Item(item_name=item_name, image_name=image_url, user_id=user_id)
+    new_item = Item(
+        item_name=item_name,
+        image_name=image_url,
+        user_id=user_id,
+        clothing_type=clothing_type
+    )
     db.session.add(new_item)
     db.session.commit()
-
     return new_item
 
 # Functions to retrieve only the items that belong to one user.

@@ -159,6 +159,114 @@
 
                 </div>
 
+<!-- Clothing Categorization -->
+                <div class="form-group">
+                    <label for="clothingType">Clothing Type</label>
+                    <input
+                        type="text"
+                        id="clothingType"
+                        name="clothingType"
+                        list="clothingTypes"
+                        placeholder="Select clothing type"
+                        required
+                    >
+                    <datalist id="clothingTypes">
+                        <option value="Tops">
+                        <option value="Bottoms">
+                        <option value="Dresses">
+                        <option value="Outerwear">
+                        <option value="Shoes">
+                        <option value="Accessories">
+                    </datalist>
+                </div>
+
+                <div class="form-group">
+                    <label for="color">Color</label>
+                    <input
+                        type="text"
+                        id="color"
+                        name="color"
+                        list="colors"
+                        placeholder="Select a color"
+                        required
+                    >
+                    <datalist id="colors">
+                        <option value="Black">
+                        <option value="White">
+                        <option value="Beige">
+                        <option value="Brown">
+                        <option value="Red">
+                        <option value="Pink">
+                        <option value="Blue">
+                        <option value="Green">
+                        <option value="Yellow">
+                        <option value="Orange">
+                        <option value="Purple">
+                        <option value="Gray">
+                    </datalist>
+                </div>
+
+                <div class="form-group">
+                    <label for="pattern">Pattern</label>
+                    <input
+                        type="text"
+                        id="pattern"
+                        name="pattern"
+                        list="patterns"
+                        placeholder="Select a pattern"
+                        required
+                    >
+                    <datalist id="patterns">
+                        <option value="Solid">
+                        <option value="Striped">
+                        <option value="Floral">
+                        <option value="Plaid">
+                        <option value="Polka Dot">
+                        <option value="Animal Print">
+                        <option value="Graphic">
+                        <option value="Abstract">
+                        <option value="Checkered">
+                    </datalist>
+                </div>
+
+                <div class="form-group">
+                    <label for="formality">Formality</label>
+                        <input
+                        type="text"
+                        id="formality"
+                        name="formality"
+                        list="formalityOptions"
+                        placeholder="Select formality"
+                        required
+                    >
+                    <datalist id="formalityOptions">
+                        <option value="Casual">
+                        <option value="Business Casual">
+                        <option value="Business Formal">
+                        <option value="Semi-Formal">
+                        <option value="Formal">
+                    </datalist>
+                </div>
+
+                <div class="form-group">
+                    <label for="season">Season</label>
+                    <input
+                        type="text"
+                        id="season"
+                        name="season"
+                        list="seasons"
+                        placeholder="Select a season"
+                        required
+                    >
+                    <datalist id="seasons">
+                        <option value="Spring">
+                        <option value="Summer">
+                        <option value="Fall">
+                        <option value="Winter">
+                        <option value="All Seasons">
+                    </datalist>
+                </div>
+
                 <div class="upload-actions">
 
                     <button
@@ -273,31 +381,31 @@
                 Categories
             </p>
 
-            <button class="category active">
+            <button class="category active" data-category="all">
                 All Items
             </button>
 
-            <button class="category">
+            <button class="category" data-category="tops">
                 Tops
             </button>
 
-            <button class="category">
+            <button class="category" data-category="bottoms">
                 Bottoms
             </button>
 
-            <button class="category">
+            <button class="category" data-category="dresses">
                 Dresses
             </button>
 
-            <button class="category">
+            <button class="category" data-category="outerwear">
                 Outerwear
             </button>
 
-            <button class="category">
+            <button class="category" data-category="shoes">
                 Shoes
             </button>
 
-            <button class="category">
+            <button class="category" data-category="accessories">
                 Accessories
             </button>
 
@@ -337,6 +445,7 @@
                             data-item-id="{{ item.id }}"
                             data-item-name="{{ item.item_name }}"
                             data-image-src="{{ item.image_name }}"
+                            data-category="{{ (item.clothing_type or '')|lower }}"
                         >
             
                             <img
@@ -727,6 +836,60 @@ outfitNameForm.addEventListener("submit", function(event) {
     saveOutfit(outfitName);
 
 });
+
+// Closet category filtering and search
+    const categoryButtons = document.querySelectorAll(".category");
+    const closetCards = document.querySelectorAll(".clothing-card");
+    const closetSearch = document.querySelector(".closet-search");
+    const itemCount = document.querySelector(".item-count");
+    const emptyFilterMessage = document.getElementById("emptyFilterMessage");
+
+    let selectedCategory = "all";
+
+    function filterCloset() {
+        const searchText = closetSearch.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        closetCards.forEach(function(card) {
+            const cardCategory = card.dataset.category;
+            const cardName = card.dataset.itemName.toLowerCase();
+
+            const matchesCategory =
+                selectedCategory === "all" ||
+                cardCategory === selectedCategory;
+
+            const matchesSearch = cardName.includes(searchText);
+
+            const shouldShow = matchesCategory && matchesSearch;
+
+            card.hidden = !shouldShow;
+
+            if (shouldShow) {
+                visibleCount++;
+            }
+        });
+
+        itemCount.textContent =
+            `${visibleCount} item${visibleCount !== 1 ? "s" : ""}`;
+
+        emptyFilterMessage.hidden = visibleCount !== 0;
+    }
+
+    categoryButtons.forEach(function(button) {
+        button.addEventListener("click", function() {
+            selectedCategory = button.dataset.category;
+
+            categoryButtons.forEach(function(categoryButton) {
+                categoryButton.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            filterCloset();
+        });
+    });
+
+    closetSearch.addEventListener("input", filterCloset);
     </script>
 
 </body>
