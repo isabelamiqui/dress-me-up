@@ -17,6 +17,12 @@ class Item(db.Model):
     item_name = db.Column(db.String(100), nullable=False)
     image_name = db.Column(db.String(500), nullable=False)
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+    
+    clothing_type = db.Column(db.String(50), nullable=True)
+    color = db.Column(db.String(50), nullable=True)
+    pattern = db.Column(db.String(50), nullable=True)
+    formality = db.Column(db.String(50), nullable=True)
+    season = db.Column(db.String(50), nullable=True)
 
 class Outfit(db.Model):
     id = db.Column(db.Integer, primary_key=True)

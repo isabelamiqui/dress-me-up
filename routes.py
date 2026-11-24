@@ -12,9 +12,16 @@ def register_routes(app):
         if request.method == "POST":
             item_name = request.form.get("itemName")
             uploaded_file = request.files.get("imageFile")
+            clothing_type = request.form.get("clothingType")
+
 
             if item_name and uploaded_file and uploaded_file.filename != "":
-                services.add_item(item_name, uploaded_file, current_user.id)
+                services.add_item(
+                    item_name,
+                    uploaded_file,
+                    current_user.id,
+                    clothing_type
+                )
 
             return redirect(url_for("home"))
 
