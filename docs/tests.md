@@ -1,0 +1,57 @@
+### What the tests check
+
+**Closet (`test_app.py`)**
+* User is registered to the application correctly.
+* User cannot be registered if invalid information is entered.
+* User can login with the correct information.
+* User cannot login with the incorrect information.
+* User cannot access home page unless they are logged in.
+* Logout should return user to login page.
+* User cannot access another user's clothing.
+* The home page loads successfully.
+* The About page loads and shows "About Dress Me Up".
+* When the closet is empty, the home page shows the message "Your closet is waiting"
+* A clothing item without a photo is not saved, and the page keeps working.
+* A clothing item with a photo is saved to the database.
+
+**Item Categorization (`test_app.py`)**
+* Check that a categorized item is saved to the database.
+* Check that each category is saved correctly when adding a categorized item.
+* Check that colors are saved correctly when adding a categorized item.
+* Check that colors are saved correctly when adding a categorized item.
+* Check that patterns are saved correctly when adding a categorized item.
+* Check that formality is saved correctly when adding a categorized item.
+* Check that seasons are saved correctly when adding a categorized item.
+
+**Registration and Login (`test_app.py`)**
+* Check that a valid email format is accepted during registration.
+* Check that an email gets rejected if it doesn't have a domain suffix.
+* Check that a password has exactly eight characters to meet the minimum length requirement.
+* Check that a password below the minimum length is rejected during registration.
+* Check that mismatched passwords are rejected during registration.
+* Check that duplicate emails are rejected during registration.
+
+**Outfit builder (`test_outfits.py`)**
+* Saving an outfit stores it's name and position.
+* All clothing pieces associated with an outfits is within the outfit.
+* Saved outfits are listed newest first, but the list should be empty if nothing is saved.
+* Clothing should stay in the closet even if the outfit was deleted.
+* Outfits should only be saved if there is a name or clothing items.
+* If saving fails part-way through, then the outfit shouldn't be saved to the database.
+* All closet items should be on the home page as draggable cards.
+* Saved outfits and it's associated clothing items should show up in the "Saved Outfits" page.
+
+## Integration Tests
+
+**Test for checking that clothing items are correctly stored**
+1. The closet should show that there is draggable items.
+2. An outfit should then be saved.
+3. The outfit should appear on the saved outfits page.
+4. Outfit clothing item positions are correctly stored.
+
+**Test for checking that all category values are saved together when adding a categorized item.**
+1. Clothing item is created for logged-in user.
+2. The item is assigned a type, color, pattern, formality, and season.
+3. The clothing item is found within the database using it's ID.
+4. The saved category values are compared the the values provided.
+5. Test passes with matching values.
