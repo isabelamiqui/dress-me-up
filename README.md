@@ -16,8 +16,6 @@ pip install -r requirements.txt
 2. Make sure to follow the .env.example file in order to set up Supabase database, a storage bucket called "clothing-images" should
 be created on Supabase as well.
 
-In your environment file, the `GEMINI_API_KEY` section is used to enable use for the AI Stylist for the application. The AI stylist will use clothing items from your closet in order to figure out outfit suggestions.
-
 # Running the Application
 3. In order to run the application locally, use:
 ```
@@ -49,4 +47,4 @@ Development Checkpoint 2 Video Link: https://youtu.be/kdhmdWwFE00
 Note: Timestamps are found in the youtube videos description.
 
 ## Disclaimer
-Claude was used to help stylize the application and help figure out how tests would apply to our project. Github Copilot was used in order to help set up Gemini with the project.
+Claude was used to help stylize the application and help figure out how tests would apply to our project.

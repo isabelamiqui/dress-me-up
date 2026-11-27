@@ -299,16 +299,7 @@ def test_item_with_photo_is_saved(logged_in_client, test_user):
         "imageFile": (BytesIO(b"fake image content"), "test_shirt.jpg"),
     }
 
-    with patch("services.get_supabase") as mock_get_supabase, patch(
-        "routes.ai_service.categorize_clothing",
-        return_value={
-            "clothing_type": "Tops",
-            "color": "Blue",
-            "pattern": "Solid",
-            "formality": "Casual",
-            "season": "All Seasons",
-        },
-    ):
+    with patch("services.get_supabase") as mock_get_supabase:
         mock_supabase = mock_get_supabase.return_value
         mock_bucket = mock_supabase.storage.from_.return_value
         mock_bucket.get_public_url.return_value = (
@@ -331,4 +322,3 @@ def test_item_with_photo_is_saved(logged_in_client, test_user):
         assert item is not None
         assert item.image_name.startswith("https://example.supabase.co/")
         assert item.user_id == test_user
-        assert item.clothing_type == "Tops"

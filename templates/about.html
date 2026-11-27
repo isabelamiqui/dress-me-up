@@ -20,8 +20,8 @@
 
         <nav class="nav-links">
             <a href="{{ url_for('home') }}" class="nav-link">Closet</a>
-            <a href="{{ url_for('saved_outfits') }}" class="nav-link">Outfits</a>
-            <a href="{{ url_for('stylist') }}" class="nav-link">AI Stylist</a>
+            <a href="#" class="nav-link">Outfits</a>
+            <a href="#" class="nav-link">AI Stylist</a>
             <a href="{{ url_for('about') }}" class="nav-link active">About</a>
         </nav>
     </header>
@@ -40,7 +40,8 @@
         </p>
 
         <p>
-            Outfits can be built via the drag and drop outfit builder. Every clothing item is associated with a user, which the AI stylist can suggest from. Outfits and clothing items are saved between sessions.
+            At the moment, this application has the drag and drop feature finished, so users can create and save their own outfits from clothing they uploaded. Photos are dynamically displayed provided
+            a user gives a clothing item a name and uploads a photo. Photos uploaded to the database are now associated with specific users. Next we plan to add the AI stylist alongside an improved virtual closet.
         </p>
     </main>
 
