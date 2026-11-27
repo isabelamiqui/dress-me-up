@@ -39,7 +39,6 @@ def test_save_outfit_stores_name_and_item_positions(test_user):
         assert link.position_x == 10.5
         assert link.position_y == 20.0
 
-# A test which is used to make sure that every item in an outfit is linked to the outfit in the database.
 def test_save_outfit_links_every_item_to_the_outfit(test_user):
     shirt = make_item(test_user, "Shirt", "https://example.com/shirt.jpg")
     jeans = make_item(test_user, "Jeans", "https://example.com/jeans.jpg")
@@ -50,7 +49,6 @@ def test_save_outfit_links_every_item_to_the_outfit(test_user):
         assert Outfit.query.count() == 1
         assert OutfitItem.query.count() == 2
 
-# A test which is used to make sure that the outfits are returned in order of newest first.
 def test_get_all_outfits_returns_newest_first(test_user):
     with app.app_context():
         db.session.add(Outfit(name="Old", created_at=datetime(2024, 1, 1), user_id=test_user))
@@ -61,12 +59,10 @@ def test_get_all_outfits_returns_newest_first(test_user):
 
         assert names == ["New", "Old"]
 
-# A test which is used to make sure that the get_all_outfits function does not return anything if no outfits are saved.
 def test_get_all_outfits_is_empty_when_nothing_is_saved(test_user):
     with app.app_context():
         assert services.get_all_outfits(test_user) == []
 
-# A test which is used to make sure that the get_all_items function returns every item in the closet for a user.
 def test_get_all_items_returns_every_closet_item(test_user):
     make_item(test_user, "Shirt", "https://example.com/shirt.jpg")
     make_item(test_user, "Jeans", "https://example.com/jeans.jpg")
@@ -76,7 +72,6 @@ def test_get_all_items_returns_every_closet_item(test_user):
 
         assert names == ["Jeans", "Shirt"]
 
-# A test which is used to make sure that deleting an outfit deletes the link to the items, but doesn't delete the items themselves.
 def test_deleting_an_outfit_removes_its_items_but_keeps_the_clothing(test_user):
     item_id = make_item(test_user)
 
@@ -100,7 +95,6 @@ def test_save_outfit_rejects_an_empty_name(logged_in_client, test_user):
     with app.app_context():
         assert Outfit.query.count() == 0
 
-# A test which is used to make sure that an outfit cannot be saved with no items.
 def test_save_outfit_rejects_an_outfit_with_no_items(logged_in_client):
     response = logged_in_client.post("/save-outfit", json={"name": "Empty look", "items": []})
 
@@ -141,7 +135,6 @@ def test_save_outfit_route_saves_and_returns_the_new_id(logged_in_client, test_u
         assert body["outfit_id"] == saved.id
         assert saved.name == "Brunch"
 
-# A test which is used to make sure that the home page renders the closet items as draggable cards.
 def test_home_page_renders_closet_items_as_draggable_cards(logged_in_client, test_user):
     item_id = make_item(test_user, "Black Sweater", "https://example.com/sweater.jpg")
 
@@ -153,7 +146,6 @@ def test_home_page_renders_closet_items_as_draggable_cards(logged_in_client, tes
     assert 'data-image-src="https://example.com/sweater.jpg"' in html
     assert 'id="outfitCanvas"' in html
 
-# A test which is used to make sure that the saved outfits page list the outfits and its clothing items correctly.
 def test_saved_outfits_page_lists_the_outfit_and_its_clothing(logged_in_client, test_user):
     item_id = make_item(test_user, "Denim Jacket", "https://example.com/jacket.jpg")
     with app.app_context():

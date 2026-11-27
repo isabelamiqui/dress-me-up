@@ -42,7 +42,7 @@ _STYLIST_SCHEMA = {
     "required": ["reply", "item_ids"],
 }
 
-# A function which is used to generate content from the Google Gemini API. It uses the system instructions, schema, and contents to help generate a response.
+
 def _generate_content(contents, schema, system_instruction):
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
@@ -90,7 +90,7 @@ def _generate_content(contents, schema, system_instruction):
         raise GeminiError("Gemini returned an invalid response. Please try again.")
     return result
 
-# A function which is used to help categorize clothing item based on an image uploaded.
+
 def categorize_clothing(image_bytes, mime_type):
     if not mime_type.startswith("image/"):
         raise ValueError("Choose an image file to categorize.")
@@ -132,7 +132,7 @@ def categorize_clothing(image_bytes, mime_type):
         for field in ("clothing_type", "color", "pattern", "formality", "season")
     }
 
-# A function which is used to suggest an outfits based on a user's message and what's within their closet.
+
 def suggest_outfit(message, wardrobe, history):
     wardrobe_json = json.dumps(wardrobe, ensure_ascii=True)
     contents = [
