@@ -983,3 +983,198 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+.flash-messages {
+    max-width: 1500px;
+    margin: 18px auto 0;
+    padding: 0 40px;
+}
+
+.flash-messages .flash {
+    margin-bottom: 0;
+}
+
+.categorize-button {
+    margin-top: 10px;
+    padding: 8px 11px;
+    background: #f7f6f3;
+    border: 1px solid #d8d3cd;
+    border-radius: 5px;
+    color: #4b4743;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.categorize-button:hover {
+    background: #eeece8;
+}
+
+.categorize-button:disabled,
+.stylist-send-button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.categorize-status {
+    min-height: 18px;
+    margin-top: 7px;
+    color: #77716b;
+    font-size: 12px;
+}
+
+.stylist-page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px 48px;
+}
+
+.stylist-panel {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e3e0db;
+    box-shadow: 0 12px 35px rgba(47, 44, 41, 0.07);
+}
+
+.stylist-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 360px;
+    max-height: 58vh;
+    overflow-y: auto;
+    padding: 24px;
+}
+
+.stylist-message {
+    max-width: 82%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    color: #2f2c29;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.stylist-message p {
+    white-space: pre-wrap;
+}
+
+.stylist-message.assistant {
+    align-self: flex-start;
+    background: #f3f1ed;
+}
+
+.stylist-message.user {
+    align-self: flex-end;
+    background: #2f2c29;
+    color: #ffffff;
+}
+
+.stylist-message.error {
+    align-self: flex-start;
+    background: #fbeceb;
+    color: #9c3d38;
+}
+
+.stylist-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 16px 24px;
+    border-top: 1px solid #e7e4df;
+}
+
+.stylist-form textarea {
+    flex: 1;
+    min-height: 48px;
+    max-height: 140px;
+    resize: vertical;
+    padding: 12px;
+    border: 1px solid #dcd8d2;
+    border-radius: 5px;
+    color: #2f2c29;
+    font: inherit;
+}
+
+.stylist-send-button {
+    min-width: 82px;
+    padding: 12px 18px;
+    background: #2f2c29;
+    border: 1px solid #2f2c29;
+    border-radius: 5px;
+    color: #ffffff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.stylist-send-button:hover {
+    background: #4a4642;
+}
+
+.stylist-note {
+    padding: 0 24px 18px;
+    color: #77716b;
+    font-size: 12px;
+}
+
+.stylist-item-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.stylist-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+    background: #ffffff;
+    border: 1px solid #e3e0db;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.stylist-item img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+.stylist-item small {
+    color: #77716b;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+@media (max-width: 760px) {
+    .stylist-page {
+        padding: 0 16px 32px;
+    }
+
+    .stylist-messages {
+        min-height: 300px;
+        padding: 16px;
+    }
+
+    .stylist-form {
+        padding: 12px 16px;
+    }
+
+    .stylist-note {
+        padding: 0 16px 16px;
+    }
+
+    .stylist-message {
+        max-width: 94%;
+    }
+}
