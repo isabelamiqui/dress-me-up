@@ -253,7 +253,7 @@ def register_routes(app):
             flash(str(e), "error")
             return render_template("login.html", email=email)
 
-    # Logout
+    # Logout route
     @app.route("/logout")
     @login_required
     def logout():
