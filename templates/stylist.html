@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Stylist - Dress Me Up</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Same navigation bar used on the other pages -->
+    <header class="navbar">
+        <a href="{{ url_for('home') }}" class="logo">Dress Me Up</a>
+        <nav class="nav-links">
+            <a href="{{ url_for('home') }}" class="nav-link">Closet</a>
+            <a href="{{ url_for('saved_outfits') }}" class="nav-link">Outfits</a>
+            <a href="{{ url_for('stylist') }}" class="nav-link active">AI Stylist</a>
+            <a href="{{ url_for('about') }}" class="nav-link">About</a>
+        </nav>
+        <div class="nav-right">
+            <a href="{{ url_for('logout') }}" class="logout-button">Log Out</a>
+        </div>
+    </header>
+    <section class="page-header">
+        <h1 class="page-title">AI Stylist</h1>
+        <p class="page-subtitle">Tell me where you're going and I'll suggest an outfit from your closet.</p>
+    </section>
+    <main style="max-width: 800px; margin: 0 auto; padding: 0 24px 48px;">
+
+    <form method="POST">
+        <input type="text" name="message" placeholder="Ex: I need a casual outfit for dinner" required>
+        <button type="submit" class="upload-button">Ask</button>
+    </form>
+
+    {% if user_message %}
+        <p><strong>You:</strong> {{ user_message }}</p>
+    {% endif %}
+
+    {% if ai_reply %}
+        <p><strong>AI Stylist:</strong></p>
+        <p style="white-space: pre-wrap;">{{ ai_reply }}</p>
+    {% endif %}
+
+</main>
+</body>
+</html>

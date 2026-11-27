@@ -1,6 +1,7 @@
 import os
 
 from supabase import create_client
+from google import genai
 from werkzeug.security import generate_password_hash, check_password_hash
 
 from extensions import db
@@ -131,3 +132,45 @@ def authenticate_user(email, password):
         raise ValueError("Invalid email or password")
 
     return user
+
+# Turns one user's closet into text that the AI stylist can read.
+def describe_closet(user_id):
+    items = get_all_items(user_id)
+
+    if not items:
+        return "The user has no clothing items yet."
+
+    lines = []
+    for item in items:
+        line = (
+            f"- {item.item_name} (id {item.id}): "
+            f"type={item.clothing_type}, color={item.color}, pattern={item.pattern}, "
+            f"formality={item.formality}, season={item.season}"
+        )
+        lines.append(line)
+
+    return "\n".join(lines)
+
+
+# Sends the user's message and their closet to Gemini and returns the stylist's answer.
+def ask_stylist(user_id, user_message):
+    closet = describe_closet(user_id)
+
+    prompt = f"""You are a friendly personal stylist inside the Dress Me Up app.
+Only suggest outfits using the clothing items listed below.
+Use each item's categories (type, color, pattern, formality, season) to match the user's request.
+If the closet does not have what the user needs, say so honestly.
+Keep your answer short.
+
+User's closet:
+{closet}
+
+User's message:
+{user_message}"""
+
+    client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
+    response = client.models.generate_content(
+        model="gemini-4-hydrogen",
+        contents=prompt
+    )
+    return response.text

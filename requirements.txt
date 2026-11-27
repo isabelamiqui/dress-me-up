@@ -6,3 +6,4 @@ supabase
 gunicorn
 flask-login
 pytest
+google-genai
