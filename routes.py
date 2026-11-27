@@ -138,3 +138,22 @@ def register_routes(app):
         logout_user()
         flash("You have been logged out.", "success")
         return redirect(url_for("login"))
+
+    # AI Stylist chat page
+    @app.route("/stylist", methods=["GET", "POST"])
+    @login_required
+    def stylist():
+        user_message = None
+        ai_reply = None
+
+        if request.method == "POST":
+            user_message = request.form.get("message", "").strip()
+
+            if user_message:
+                try:
+                    ai_reply = services.ask_stylist(current_user.id, user_message)
+                except Exception:
+                    ai_reply = "Sorry, the AI stylist is not available right now. Please try again."
+
+        return render_template("stylist.html", user_message=user_message, ai_reply=ai_reply)
+

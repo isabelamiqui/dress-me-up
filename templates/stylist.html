@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Stylist - Dress Me Up</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>AI Stylist</h1>
+    <p>Tell me where you're going and I'll suggest an outfit from your closet.</p>
+
+    <form method="POST">
+        <input type="text" name="message" placeholder="Ex: I need a casual outfit for dinner" required>
+        <button type="submit">Ask</button>
+    </form>
+
+    {% if user_message %}
+        <p><strong>You:</strong> {{ user_message }}</p>
+    {% endif %}
+
+    {% if ai_reply %}
+        <p><strong>AI Stylist:</strong></p>
+        <p style="white-space: pre-wrap;">{{ ai_reply }}</p>
+    {% endif %}
+
+    <a href="/">Back to my closet</a>
+</body>
+</html>
