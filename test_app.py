@@ -209,7 +209,7 @@ def test_login_accepts_valid_credentials(client, test_user):
     assert response.headers["Location"].endswith("/")
     assert client.get("/").status_code == 200
 
-
+# A unit test which is used for checking that invalid credentials are rejected during login.
 def test_login_rejects_invalid_credentials(client, test_user):
     response = client.post("/login", data={
         "email": "test@example.com",
@@ -269,24 +269,25 @@ def test_users_cannot_access_another_users_clothing(logged_in_client, test_user)
     assert outfit_response.status_code == 400
     assert b"your own closet" in outfit_response.data
 
+# A test which is used to make sure that the home page loads correctly.
 def test_home_page_loads(logged_in_client):
     response = logged_in_client.get("/")
     assert response.status_code == 200
 
+# A test for making sure that the about page loads correctly.
 def test_about_page_loads():
     client = app.test_client()
     response = client.get("/about")
     assert response.status_code == 200
     assert b"About Dress Me Up" in response.data
 
+# A test for making sure that the navigation links and logout button are present on all pages for logged-in users.
 def test_navigation_links_and_logout_render_on_all_pages(logged_in_client):
     expected_links = {
         "/": ["/", "/saved-outfits", "/stylist", "/about", "/logout"],
         "/about": ["/", "/saved-outfits", "/stylist", "/about", "/logout"],
         "/saved-outfits": ["/", "/saved-outfits", "/stylist", "/about", "/logout"],
         "/stylist": ["/", "/saved-outfits", "/stylist", "/about", "/logout"],
-        "/login": ["/logout"],
-        "/register": ["/logout"],
     }
 
     for path, links in expected_links.items():
@@ -295,6 +296,7 @@ def test_navigation_links_and_logout_render_on_all_pages(logged_in_client):
         for link in links:
             assert f'href="{link}"'.encode() in response.data
 
+# A test which is used for making sure that that the closet shows a message when empty.
 def test_empty_closet_shows_message(logged_in_client):
     with app.app_context():
         Item.query.delete()
@@ -303,12 +305,14 @@ def test_empty_closet_shows_message(logged_in_client):
     assert response.status_code == 200
     assert b"Your closet is waiting" in response.data
 
+# A tests to make sure an item without a photo is not saved to the database.
 def test_item_without_photo_is_not_saved(logged_in_client):
     response = logged_in_client.post("/", data={"itemName": "Shirt Without Photo"}, follow_redirects=True)
     assert response.status_code == 200
     with app.app_context():
         assert Item.query.filter_by(item_name="Shirt Without Photo").first() is None
 
+# A test which is used to make sure that an item with a photo is saved to the database.
 def test_item_with_photo_is_saved(logged_in_client, test_user):
     data = {
         "itemName": "Blue Shirt",

@@ -13,6 +13,7 @@
 * When the closet is empty, the home page shows the message "Your closet is waiting"
 * A clothing item without a photo is not saved, and the page keeps working.
 * A clothing item with a photo is saved to the database.
+* Test for making sure navigation links work
 
 **Item Categorization (`test_app.py`)**
 * Check that a categorized item is saved to the database.
