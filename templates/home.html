@@ -46,7 +46,7 @@
             </a>
 
             <a
-                href="#"
+                href="{{ url_for('stylist') }}"
                 class="nav-link"
             >
                 AI Stylist
@@ -93,7 +93,6 @@
         </div>
 
     </header>
-
 
     <div
         class="upload-modal"
@@ -157,9 +156,22 @@
                         required
                     >
 
+                    <button
+                        type="button"
+                        class="categorize-button"
+                        id="categorizeItemButton"
+                    >
+                        Suggest details with Gemini
+                    </button>
+                    <p
+                        class="categorize-status"
+                        id="categorizeStatus"
+                        aria-live="polite"
+                    ></p>
+
                 </div>
 
-<!-- Clothing Categorization -->
+                <!-- Clothing Categorization -->
                 <div class="form-group">
                     <label for="clothingType">Clothing Type</label>
                     <input
@@ -545,11 +557,59 @@
         const openUploadButton = document.getElementById("openUploadButton");
         const closeUploadButton = document.getElementById("closeUploadButton");
         const cancelUploadButton = document.getElementById("cancelUploadButton");
+        const imageFileInput = document.getElementById("imageFile");
+        const categorizeButton = document.getElementById("categorizeItemButton");
+        const categorizeStatus = document.getElementById("categorizeStatus");
         const outfitNameModal = document.getElementById("outfitNameModal");
         const outfitNameForm = document.getElementById("outfitNameForm");
         const outfitNameInput = document.getElementById("outfitName");
         const closeOutfitNameButton = document.getElementById("closeOutfitNameButton");
         const cancelOutfitNameButton = document.getElementById("cancelOutfitNameButton");
+
+        categorizeButton.addEventListener("click", async function() {
+            if (!imageFileInput.files.length) {
+                categorizeStatus.textContent = "Choose a photo first.";
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append("imageFile", imageFileInput.files[0]);
+            categorizeButton.disabled = true;
+            categorizeButton.textContent = "Analyzing...";
+            categorizeStatus.textContent = "Gemini is reviewing the photo...";
+
+            try {
+                const response = await fetch("{{ url_for('categorize_item') }}", {
+                    method: "POST",
+                    body: formData
+                });
+                const result = await response.json();
+                if (!response.ok) {
+                    throw new Error(result.error || "Gemini could not process the photo.");
+                }
+
+                const categoryFields = {
+                    clothing_type: "clothingType",
+                    color: "color",
+                    pattern: "pattern",
+                    formality: "formality",
+                    season: "season"
+                };
+                Object.entries(categoryFields).forEach(function(entry) {
+                    const value = result[entry[0]];
+                    const field = document.getElementById(entry[1]);
+                    if (field && value && !field.value.trim()) {
+                        field.value = value;
+                    }
+                });
+                categorizeStatus.textContent = "Suggestions added. Review them before saving.";
+            } catch (error) {
+                categorizeStatus.textContent = error.message;
+            } finally {
+                categorizeButton.disabled = false;
+                categorizeButton.textContent = "Suggest details with Gemini";
+            }
+        });
 
         function openUploadModal() {
             uploadModal.classList.add("show");
