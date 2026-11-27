@@ -41,7 +41,7 @@
                 Outfits
             </a>
 
-            <a href="#" class="nav-link">
+            <a href="{{ url_for('stylist') }}" class="nav-link">
                 AI Stylist
             </a>
 
@@ -50,6 +50,12 @@
             </a>
 
         </nav>
+
+        <div class="nav-right">
+            <a href="{{ url_for('logout') }}" class="logout-button">
+                Log Out
+            </a>
+        </div>
 
     </header>
 

@@ -279,6 +279,22 @@ def test_about_page_loads():
     assert response.status_code == 200
     assert b"About Dress Me Up" in response.data
 
+def test_navigation_links_and_logout_render_on_all_pages(logged_in_client):
+    expected_links = {
+        "/": ["/", "/saved-outfits", "/stylist", "/about", "/logout"],
+        "/about": ["/", "/saved-outfits", "/stylist", "/about", "/logout"],
+        "/saved-outfits": ["/", "/saved-outfits", "/stylist", "/about", "/logout"],
+        "/stylist": ["/", "/saved-outfits", "/stylist", "/about", "/logout"],
+        "/login": ["/logout"],
+        "/register": ["/logout"],
+    }
+
+    for path, links in expected_links.items():
+        response = logged_in_client.get(path)
+        assert response.status_code == 200
+        for link in links:
+            assert f'href="{link}"'.encode() in response.data
+
 def test_empty_closet_shows_message(logged_in_client):
     with app.app_context():
         Item.query.delete()

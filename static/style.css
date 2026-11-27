@@ -983,3 +983,75 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+main[style*="max-width: 800px"] {
+    display: grid;
+    gap: 18px;
+}
+
+main[style*="max-width: 800px"] > form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #e5e2dd;
+    border-radius: 8px;
+    box-shadow: 0 5px 18px rgba(47, 44, 41, 0.06);
+}
+
+main[style*="max-width: 800px"] input[name="message"] {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 15px;
+    background: #f7f6f3;
+    border: 1px solid #dcd8d2;
+    border-radius: 6px;
+    color: #2f2c29;
+    font: inherit;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+main[style*="max-width: 800px"] input[name="message"]:focus {
+    border-color: #8d8378;
+    box-shadow: 0 0 0 3px rgba(141, 131, 120, 0.14);
+}
+
+main[style*="max-width: 800px"] input[name="message"]::placeholder {
+    color: #99938d;
+}
+
+main[style*="max-width: 800px"] > form .upload-button {
+    min-height: 46px;
+    padding: 11px 22px;
+}
+
+main[style*="max-width: 800px"] > p {
+    padding: 16px 18px;
+    background: #ffffff;
+    border: 1px solid #e5e2dd;
+    border-radius: 8px;
+    color: #4b4743;
+    line-height: 1.65;
+}
+
+main[style*="max-width: 800px"] > p strong {
+    color: #2f2c29;
+}
+
+main[style*="max-width: 800px"] > p[style*="white-space"] {
+    background: #f1efeb;
+}
+
+@media (max-width: 600px) {
+    main[style*="max-width: 800px"] > form {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 12px;
+    }
+
+    main[style*="max-width: 800px"] > form .upload-button {
+        width: 100%;
+    }
+}
