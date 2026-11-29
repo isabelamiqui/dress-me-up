@@ -1,5 +1,6 @@
 # These tests are for the outfit builder and saved outfits pages.
 from datetime import datetime
+import re
 
 import services
 import pytest
@@ -164,6 +165,57 @@ def test_saved_outfits_page_lists_the_outfit_and_its_clothing(logged_in_client, 
     assert "Weekend Look" in html
     assert 'alt="Denim Jacket"' in html
     assert 'src="https://example.com/jacket.jpg"' in html
+
+# Test for making sure that the saved outfits page displays multiple outfits alongside their clothing items correctly.
+def test_saved_outfits_page_displays_multiple_outfits(logged_in_client, test_user):
+    shirt = make_item(test_user, "White Shirt", "https://example.com/shirt.jpg")
+    shoes = make_item(test_user, "Brown Shoes", "https://example.com/shoes.jpg")
+    jeans = make_item(test_user, "Blue Jeans", "https://example.com/jeans.jpg")
+
+    with app.app_context():
+        services.save_outfit("Office Look", [entry(shirt), entry(jeans)], test_user)
+        services.save_outfit("Weekend Look", [entry(shoes)], test_user)
+
+    html = logged_in_client.get("/saved-outfits").get_data(as_text=True)
+
+    assert "Office Look" in html
+    assert "Weekend Look" in html
+    assert re.search(r"2\s+clothing items", html)
+    assert re.search(r"1\s+clothing item", html)
+    assert 'alt="White Shirt"' in html
+    assert 'alt="Brown Shoes"' in html
+
+
+# A test which is used to make sure that the resized dimension of an outfit item is saved in the database.
+def test_resized_outfit_item_dimensions_are_saved_and_displayed(
+    logged_in_client,
+    test_user,
+):
+    item_id = make_item(test_user, "Oversized Sweater")
+
+    home_html = logged_in_client.get("/").get_data(as_text=True)
+    assert 'classList.add("resize-handle")' in home_html
+
+    response = logged_in_client.post("/save-outfit", json={
+        "name": "Resized Look",
+        "items": [{
+            "item_id": item_id,
+            "position_x": 25,
+            "position_y": 40,
+            "width": 240,
+            "height": 200,
+        }],
+    })
+
+    assert response.status_code == 201
+    with app.app_context():
+        saved_item = OutfitItem.query.one()
+        assert saved_item.width == 240
+        assert saved_item.height == 200
+
+    saved_html = logged_in_client.get("/saved-outfits").get_data(as_text=True)
+    assert 'data-width="240.0"' in saved_html
+    assert 'data-height="200.0"' in saved_html
 
 # Integration test for a user building an outfit, saving it, and then seeing it on the saved outfits page. There is also a check for positions saved in the database.
 def test_full_outfit_workflow(logged_in_client, test_user):

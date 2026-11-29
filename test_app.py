@@ -85,6 +85,120 @@ def test_add_item_keeps_all_category_values_together(test_user):
             saved_item.season,
         ) == ("Outerwear", "Black", "Plaid", "Casual", "Fall")
 
+# Test to make sure that the describe closet function returns a message if the closet is empty.
+def test_describe_closet_returns_message_when_empty(test_user):
+    with app.app_context():
+        assert services.describe_closet(test_user) == "The user has no clothing items yet."
+
+# A test which is used to make sure the describe closet function returns a description that includes all item categories.
+def test_describe_closet_includes_all_item_categories(test_user):
+    with app.app_context():
+        item = Item(
+            item_name="Floral Dress",
+            image_name="https://example.com/dress.jpg",
+            user_id=test_user,
+            clothing_type="Dresses",
+            color="Blue",
+            pattern="Floral",
+            formality="Semi-Formal",
+            season="Spring",
+        )
+        db.session.add(item)
+        db.session.commit()
+
+        description = services.describe_closet(test_user)
+
+        assert f"Floral Dress (id {item.id})" in description
+        assert "type=Dresses, color=Blue, pattern=Floral" in description
+        assert "formality=Semi-Formal, season=Spring" in description
+
+# A test which is used to make sure that the describe closet function only includes items from the requested user and not nonrelated users.
+def test_describe_closet_only_includes_requested_users_items(test_user):
+    with app.app_context():
+        other_user = User(
+            email="stylist-other@example.com",
+            name="Other User",
+            password_hash="already-hashed",
+        )
+        db.session.add(other_user)
+        db.session.flush()
+        db.session.add(Item(
+            item_name="My Jacket",
+            image_name="https://example.com/my-jacket.jpg",
+            user_id=test_user,
+        ))
+        db.session.add(Item(
+            item_name="Private Coat",
+            image_name="https://example.com/private-coat.jpg",
+            user_id=other_user.id,
+        ))
+        db.session.commit()
+
+        description = services.describe_closet(test_user)
+
+        assert "My Jacket" in description
+        assert "Private Coat" not in description
+
+# A test which is used to make sure that the ask stylist function includes the user's message and closet description within the prompt sent to Gemini.
+def test_ask_stylist_includes_message_and_closet_in_prompt(test_user):
+    with app.app_context():
+        db.session.add(Item(
+            item_name="Black Sweater",
+            image_name="https://example.com/sweater.jpg",
+            user_id=test_user,
+            clothing_type="Tops",
+            color="Black",
+            pattern="Solid",
+            formality="Casual",
+            season="Winter",
+        ))
+        db.session.commit()
+
+        with patch("services.genai.Client") as mock_client_factory:
+            mock_client = mock_client_factory.return_value
+            mock_client.models.generate_content.return_value.text = "Try the sweater."
+
+            response = services.ask_stylist(test_user, "I need a warm casual look.")
+
+        prompt = mock_client.models.generate_content.call_args.kwargs["contents"]
+        assert "I need a warm casual look." in prompt
+        assert "Black Sweater" in prompt
+        assert "color=Black" in prompt
+        assert response == "Try the sweater."
+
+# A test which is used to make sure that the ask stylist function uses the Gemini API key configured within the environment variables.
+def test_ask_stylist_uses_configured_gemini_api_key(test_user, monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "test-gemini-key")
+    with app.app_context(), patch("services.genai.Client") as mock_client_factory:
+        mock_client_factory.return_value.models.generate_content.return_value.text = "Suggestion."
+
+        services.ask_stylist(test_user, "Suggest something.")
+
+        mock_client_factory.assert_called_once_with(api_key="test-gemini-key")
+
+# A test which is used to make sure that the ask stylist function uses the correct Gemini model when generating content.
+def test_ask_stylist_uses_expected_gemini_model(test_user):
+    with app.app_context(), patch("services.genai.Client") as mock_client_factory:
+        mock_client_factory.return_value.models.generate_content.return_value.text = "Suggestion."
+
+        services.ask_stylist(test_user, "Suggest something.")
+
+        call = mock_client_factory.return_value.models.generate_content.call_args
+        assert call.kwargs["model"] == "gemini-4-hydrogen"
+
+# An integration test which is used to make sure that the stylist page submits a message and displays the reply from Gemini.
+def test_stylist_page_submits_message_and_displays_reply(logged_in_client, test_user):
+    with patch("services.ask_stylist", return_value="Try a cozy sweater.") as mock_ask:
+        response = logged_in_client.post(
+            "/stylist",
+            data={"message": "  What should I wear?  "},
+        )
+
+    assert response.status_code == 200
+    assert b"What should I wear?" in response.data
+    assert b"Try a cozy sweater." in response.data
+    mock_ask.assert_called_once_with(test_user, "What should I wear?")
+
 
 # Tests used for login, registration, and authentication.
 def test_registration_creates_a_user(client):
