@@ -42,5 +42,7 @@ class OutfitItem(db.Model):
     item_id = db.Column(db.Integer, db.ForeignKey("item.id"), nullable=False)
     position_x = db.Column(db.Float, nullable=False)
     position_y = db.Column(db.Float, nullable=False)
+    width = db.Column(db.Float, nullable=False, default=160)
+    height = db.Column(db.Float, nullable=False, default=160)
 
     clothing_item = db.relationship("Item")

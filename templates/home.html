@@ -660,12 +660,19 @@
                 placeholder.style.display = "none";
             }
 
-            const outfitItem = document.createElement("img");
-
-            outfitItem.src = draggedItem.imageSrc;
-            outfitItem.alt = draggedItem.name;
-
+            const outfitItem = document.createElement("div");
             outfitItem.classList.add("outfit-item");
+
+            const outfitImage = document.createElement("img");
+            outfitImage.src = draggedItem.imageSrc;
+            outfitImage.alt = draggedItem.name;
+            outfitImage.classList.add("outfit-item-image");
+
+            outfitItem.appendChild(outfitImage);
+            const resizeHandle = document.createElement("span");
+            resizeHandle.classList.add("resize-handle");
+            outfitItem.appendChild(resizeHandle);
+            makeItemResizable(outfitItem, resizeHandle);
 
             outfitItem.dataset.itemId = draggedItem.id;
             
@@ -674,8 +681,8 @@
             const x = event.clientX - canvasRect.left;
             const y = event.clientY - canvasRect.top;
 
-            outfitItem.style.left = (x - 60) + "px";
-            outfitItem.style.top = (y - 60) + "px";
+            outfitItem.style.left = (x - 80) + "px";
+            outfitItem.style.top = (y - 80) + "px";
 
             outfitCanvas.appendChild(outfitItem);
 
@@ -685,65 +692,97 @@
         });
 
         function makeItemMovable(item) {
-
             let isMoving = false;
             let offsetX = 0;
             let offsetY = 0;
 
-            item.addEventListener("mousedown", function(event) {
-                    isMoving = true;
+        item.addEventListener("mousedown", function(event) {
+            if (event.target.closest(".resize-handle")) return;
 
-                    const itemRect = item.getBoundingClientRect();
+            isMoving = true;
 
-                    offsetX = event.clientX - itemRect.left;
-                    offsetY = event.clientY - itemRect.top;
+            const itemRect = item.getBoundingClientRect();
 
-                    item.classList.add("moving");
+            offsetX = event.clientX - itemRect.left;
+            offsetY = event.clientY - itemRect.top;
 
-                    event.preventDefault();
+            item.classList.add("moving");
 
-            });
+            event.preventDefault();
+        });
 
-            document.addEventListener("mousemove", function(event) {
+        document.addEventListener("mousemove", function(event) {
+            if (!isMoving) return;
 
-                if (!isMoving) {
-                    return;
-                }
+            const canvasRect = outfitCanvas.getBoundingClientRect();
+
+            let newX = event.clientX - canvasRect.left - offsetX;
+            let newY = event.clientY - canvasRect.top - offsetY;
+
+            newX = Math.max(
+                0,
+                Math.min(newX, outfitCanvas.clientWidth - item.offsetWidth)
+            );
+
+            newY = Math.max(
+                0,
+                Math.min(newY, outfitCanvas.clientHeight - item.offsetHeight)
+            );
+
+            item.style.left = newX + "px";
+            item.style.top = newY + "px";
+        });
+
+        document.addEventListener("mouseup", function() {
+            if (isMoving) {
+                isMoving = false;
+                item.classList.remove("moving");
+            }
+        });
+    }
 
 
-        const canvasRect = outfitCanvas.getBoundingClientRect();
-        
-        let newX = event.clientX - canvasRect.left - offsetX;
-        let newY = event.clientY - canvasRect.top - offsetY;
+    function makeItemResizable(item, handle) {
+        let isResizing = false;
+        let startX = 0;
+        let startY = 0;
+        let startWidth = 0;
+        let startHeight = 0;
 
-         newX = Math.max(
-            0,
-            Math.min(newX, outfitCanvas.clientWidth - item.offsetWidth)
-        );
+        handle.addEventListener("mousedown", function(event) {
+            event.preventDefault();
+            event.stopPropagation();
 
-        newY = Math.max(
-            0,
-            Math.min(newY, outfitCanvas.clientHeight - item.offsetHeight)
-        );
+            isResizing = true;
 
-        item.style.left = newX + "px";
-        item.style.top = newY + "px";
+            startX = event.clientX;
+            startY = event.clientY;
 
-    });
+            startWidth = item.offsetWidth;
+            startHeight = item.offsetHeight;
+        });
 
-    document.addEventListener("mouseup", function() {
+        document.addEventListener("mousemove", function(event) {
+            if (!isResizing) return;
 
-        if (isMoving) {
+            const newWidth = Math.max(
+                60,
+                startWidth + event.clientX - startX
+            );
 
-            isMoving = false;
+            const newHeight = Math.max(
+                60,
+                startHeight + event.clientY - startY
+            );
 
-            item.classList.remove("moving");
+            item.style.width = newWidth + "px";
+            item.style.height = newHeight + "px";
+        });
 
-        }
-
-    });
-
-}
+        document.addEventListener("mouseup", function() {
+            isResizing = false;
+        });
+    }
 
 clearOutfitButton.addEventListener("click", function() {
 
@@ -778,7 +817,9 @@ async function saveOutfit(outfitName) {
         return {
             item_id: parseInt(item.dataset.itemId),
             position_x: parseFloat(item.style.left),
-            position_y: parseFloat(item.style.top)
+            position_y: parseFloat(item.style.top),
+            width: item.offsetWidth,
+            height: item.offsetHeight
         };
 
     });
