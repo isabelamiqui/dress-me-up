@@ -1,4 +1,5 @@
 import os
+import json
 from io import BytesIO
 import requests
 
@@ -200,7 +201,10 @@ def ask_stylist(user_id, user_message):
 Only suggest outfits using the clothing items listed below.
 Use each item's categories (type, color, pattern, formality, season) to match the user's request.
 If the closet does not have what the user needs, say so honestly.
-Keep your answer short.
+Keep your answer short and do not use markdown formatting like ** or #.
+Answer in JSON with two fields:
+"reply": your short answer for the user,
+"item_ids": a list with the id numbers of the items you suggested (use [] if you did not suggest an outfit).
 
 User's closet:
 {closet}
@@ -211,6 +215,13 @@ User's message:
     client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
     response = client.models.generate_content(
         model="gemini-4-hydrogen",
-        contents=prompt
+        contents=prompt,
+        config={"response_mime_type": "application/json"}
     )
-    return response.text
+    result = json.loads(response.text)
+
+    # Only keeps the ids of items that are really in this user's closet.
+    closet_ids = [item.id for item in get_all_items(user_id)]
+    item_ids = [item_id for item_id in result.get("item_ids", []) if item_id in closet_ids]
+
+    return result.get("reply", ""), item_ids

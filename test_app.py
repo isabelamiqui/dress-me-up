@@ -156,7 +156,7 @@ def test_ask_stylist_includes_message_and_closet_in_prompt(test_user):
 
         with patch("services.genai.Client") as mock_client_factory:
             mock_client = mock_client_factory.return_value
-            mock_client.models.generate_content.return_value.text = "Try the sweater."
+            mock_client.models.generate_content.return_value.text = '{"reply": "Try the sweater.", "item_ids": []}'
 
             response = services.ask_stylist(test_user, "I need a warm casual look.")
 
@@ -164,13 +164,13 @@ def test_ask_stylist_includes_message_and_closet_in_prompt(test_user):
         assert "I need a warm casual look." in prompt
         assert "Black Sweater" in prompt
         assert "color=Black" in prompt
-        assert response == "Try the sweater."
+        assert response == ("Try the sweater.", [])
 
 # A test which is used to make sure that the ask stylist function uses the Gemini API key configured within the environment variables.
 def test_ask_stylist_uses_configured_gemini_api_key(test_user, monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "test-gemini-key")
     with app.app_context(), patch("services.genai.Client") as mock_client_factory:
-        mock_client_factory.return_value.models.generate_content.return_value.text = "Suggestion."
+        mock_client_factory.return_value.models.generate_content.return_value.text = '{"reply": "Suggestion.", "item_ids": []}'
 
         services.ask_stylist(test_user, "Suggest something.")
 
@@ -179,7 +179,7 @@ def test_ask_stylist_uses_configured_gemini_api_key(test_user, monkeypatch):
 # A test which is used to make sure that the ask stylist function uses the correct Gemini model when generating content.
 def test_ask_stylist_uses_expected_gemini_model(test_user):
     with app.app_context(), patch("services.genai.Client") as mock_client_factory:
-        mock_client_factory.return_value.models.generate_content.return_value.text = "Suggestion."
+        mock_client_factory.return_value.models.generate_content.return_value.text = '{"reply": "Suggestion.", "item_ids": []}'
 
         services.ask_stylist(test_user, "Suggest something.")
 
@@ -188,7 +188,7 @@ def test_ask_stylist_uses_expected_gemini_model(test_user):
 
 # An integration test which is used to make sure that the stylist page submits a message and displays the reply from Gemini.
 def test_stylist_page_submits_message_and_displays_reply(logged_in_client, test_user):
-    with patch("services.ask_stylist", return_value="Try a cozy sweater.") as mock_ask:
+    with patch("services.ask_stylist", return_value=("Try a cozy sweater.", [])) as mock_ask:
         response = logged_in_client.post(
             "/stylist",
             data={"message": "  What should I wear?  "},

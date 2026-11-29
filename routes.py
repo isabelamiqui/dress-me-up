@@ -145,15 +145,47 @@ def register_routes(app):
     def stylist():
         user_message = None
         ai_reply = None
+        suggested_items = []
 
         if request.method == "POST":
             user_message = request.form.get("message", "").strip()
 
             if user_message:
                 try:
-                    ai_reply = services.ask_stylist(current_user.id, user_message)
+                    ai_reply, item_ids = services.ask_stylist(current_user.id, user_message)
+                    suggested_items = [item for item in services.get_all_items(current_user.id) if item.id in item_ids]
                 except Exception:
                     ai_reply = "Sorry, the AI stylist is not available right now. Please try again."
 
-        return render_template("stylist.html", user_message=user_message, ai_reply=ai_reply)
+        return render_template("stylist.html", user_message=user_message, ai_reply=ai_reply, suggested_items=suggested_items)
 
+    # Saves the outfit suggested by the AI stylist, only after the user confirms it.
+    @app.route("/stylist/save-outfit", methods=["POST"])
+    @login_required
+    def save_ai_outfit():
+        outfit_name = request.form.get("outfit_name", "").strip()
+        item_ids = request.form.getlist("item_ids")
+
+        if not outfit_name or not item_ids:
+            flash("Outfit name and items are required.", "error")
+            return redirect(url_for("stylist"))
+
+        try:
+            # Places the items side by side so the outfit shows up nicely on the Outfits page.
+            outfit_items = []
+            for index, item_id in enumerate(item_ids):
+                outfit_items.append({
+                    "item_id": int(item_id),
+                    "position_x": 20 + index * 170,
+                    "position_y": 20
+                })
+
+            services.save_outfit(outfit_name, outfit_items, current_user.id)
+
+        except ValueError as e:
+            from extensions import db
+            db.session.rollback()
+            flash(str(e), "error")
+            return redirect(url_for("stylist"))
+
+        return redirect(url_for("saved_outfits"))
