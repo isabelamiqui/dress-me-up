@@ -1,4 +1,6 @@
 import os
+from io import BytesIO
+import requests
 
 from supabase import create_client
 from google import genai
@@ -16,6 +18,41 @@ def get_supabase():
         os.environ.get("SUPABASE_URL"),
         os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
     )
+
+def remove_background(uploaded_file):
+    api_key = os.environ.get("CLIPDROP_API_KEY")
+
+    if not api_key:
+        raise ValueError("Clipdrop API key is missing.")
+
+    uploaded_file.seek(0)
+
+    response = requests.post(
+        "https://clipdrop-api.co/remove-background/v1",
+        headers={
+            "x-api-key": api_key
+        },
+        files={
+            "image_file": (
+                uploaded_file.filename,
+                uploaded_file.read(),
+                uploaded_file.mimetype
+            )
+        },
+        timeout=60
+    )
+
+    if response.status_code != 200:
+        raise ValueError(
+            f"Background removal failed: {response.text}"
+        )
+
+    # Clipdrop returns the processed image as PNG bytes.
+    processed_image = BytesIO(response.content)
+    processed_image.filename = "background_removed.png"
+    processed_image.mimetype = "image/png"
+
+    return processed_image
 
 # Function to upload an image file to the Supabase Storage Bucket. If the file name already exists,
 # a number is appended at the end of the file name.
@@ -60,7 +97,8 @@ def add_item(
     formality=None,
     season=None
 ):
-    image_url = upload_image(uploaded_file)
+    processed_image = remove_background(uploaded_file)
+    image_url = upload_image(processed_image)
 
     new_item = Item(
         item_name=item_name,
