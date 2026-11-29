@@ -19,7 +19,10 @@ import services
 
 # Unit test for checking that a categorized item is saved to the database.
 def add_categorized_item(user_id, **categories):
-    with patch("services.upload_image", return_value="https://example.com/item.jpg"):
+    with (
+        patch("services.remove_background", side_effect=lambda image: image),
+        patch("services.upload_image", return_value="https://example.com/item.jpg"),
+    ):
         return services.add_item(
             "Test Clothing",
             BytesIO(b"fake image content"),
@@ -319,7 +322,14 @@ def test_item_with_photo_is_saved(logged_in_client, test_user):
         "imageFile": (BytesIO(b"fake image content"), "test_shirt.jpg"),
     }
 
-    with patch("services.get_supabase") as mock_get_supabase:
+    processed_image = BytesIO(b"processed image content")
+    processed_image.filename = "test_shirt.png"
+    processed_image.mimetype = "image/png"
+
+    with (
+        patch("services.remove_background", return_value=processed_image),
+        patch("services.get_supabase") as mock_get_supabase,
+    ):
         mock_supabase = mock_get_supabase.return_value
         mock_bucket = mock_supabase.storage.from_.return_value
         mock_bucket.get_public_url.return_value = (
