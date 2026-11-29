@@ -83,14 +83,18 @@
 
                     <div class="saved-outfit-card">
 
-                        <div class="saved-outfit-preview">
+                        <div class="saved-outfit-preview outfit-position-preview">
 
                             {% for outfit_item in outfit.items %}
 
                                 <img
                                     src="{{ outfit_item.clothing_item.image_name }}"
                                     alt="{{ outfit_item.clothing_item.item_name }}"
-                                    class="saved-outfit-image"
+                                    class="saved-outfit-image positioned-outfit-image"
+                                    data-x="{{ outfit_item.position_x }}"
+                                    data-y="{{ outfit_item.position_y }}"
+                                    data-width="{{ outfit_item.width }}"
+                                    data-height="{{ outfit_item.height }}"
                                 >
 
                             {% endfor %}
@@ -135,6 +139,39 @@
         {% endif %}
 
     </main>
+    <script>
+        function positionSavedOutfitPreviews() {
+            document.querySelectorAll(".outfit-position-preview").forEach(function(preview) {
 
+                // Reference dimensions of the Outfit Builder canvas
+                const referenceWidth = 400;
+
+                // Scale the saved positions to fit this preview card
+                const scale = preview.clientWidth / referenceWidth;
+
+                preview.querySelectorAll(".positioned-outfit-image").forEach(function(image) {
+
+                    const x = parseFloat(image.dataset.x) || 0;
+                    const y = parseFloat(image.dataset.y) || 0;
+
+                    image.style.left = (x * scale) + "px";
+                    image.style.top = (y * scale) + "px";
+
+                    // Scale the clothing images as well
+                    const savedWidth = parseFloat(image.dataset.width) || 160;
+                    const savedHeight = parseFloat(image.dataset.height) || 160;
+
+                    image.style.width = savedWidth * scale + "px";
+                    image.style.height = savedHeight * scale + "px";
+                });
+            });
+        }
+
+        // Position the images when the page loads
+        window.addEventListener("load", positionSavedOutfitPreviews);
+
+        // Reposition them if the browser window changes size
+        window.addEventListener("resize", positionSavedOutfitPreviews);
+    </script>
 </body>
 </html>

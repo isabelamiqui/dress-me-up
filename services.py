@@ -96,7 +96,9 @@ def save_outfit(outfit_name, outfit_items, user_id):
             outfit_id=new_outfit.id,
             item_id=item["item_id"],
             position_x=item["position_x"],
-            position_y=item["position_y"]
+            position_y=item["position_y"],
+            width=item.get("width", 160),
+            height=item.get("height", 160)
         )
 
         db.session.add(outfit_item)
