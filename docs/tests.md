@@ -68,7 +68,6 @@
 5. Test passes with matching values.
 
 **Test for checking that the stylist page submits a message and displays the reply.**
-
 1. A logged-in user submits a message on the stylist page.
 2. The message is trimmed and sent to the stylist service with the user’s ID.
 3. The stylist AI returns a reply.
