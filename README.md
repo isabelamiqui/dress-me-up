@@ -47,4 +47,4 @@ Development Checkpoint 2 Video Link: https://youtu.be/kdhmdWwFE00
 Note: Timestamps are found in the youtube videos description.
 
 ## Disclaimer
-Claude was used to help stylize the application and help figure out how tests would apply to our project.
+Claude and Copilot were used to help stylize the application and help figure out how tests would apply to our project.
