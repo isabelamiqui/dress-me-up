@@ -119,6 +119,19 @@ def add_item(
 def get_all_items(user_id):
     return Item.query.filter_by(user_id=user_id).all()
 
+# Deletes a clothing item only if it belongs to the logged-in user.
+def delete_item(item_id, user_id):
+    item = Item.query.filter_by(
+        id=item_id,
+        user_id=user_id
+    ).first()
+
+    if not item:
+        raise ValueError("Clothing item not found.")
+
+    db.session.delete(item)
+    db.session.commit()
+
 # Function to save an outfit and its clothing items to the database.
 def save_outfit(outfit_name, outfit_items, user_id):
     new_outfit = Outfit(name=outfit_name, user_id=user_id)
@@ -149,6 +162,19 @@ def save_outfit(outfit_name, outfit_items, user_id):
 # Function to retrieve only the outfits that belong to one user.
 def get_all_outfits(user_id):
     return Outfit.query.filter_by(user_id=user_id).order_by(Outfit.created_at.desc()).all()
+
+# Deletes a saved outfit only if it belongs to the logged-in user.
+def delete_outfit(outfit_id, user_id):
+    outfit = Outfit.query.filter_by(
+        id=outfit_id,
+        user_id=user_id
+    ).first()
+
+    if not outfit:
+        raise ValueError("Outfit not found.")
+
+    db.session.delete(outfit)
+    db.session.commit()
 
 def register_user(email, name, password):
     existing_user = User.query.filter_by(email=email).first()

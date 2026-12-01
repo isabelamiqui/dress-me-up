@@ -534,6 +534,7 @@ body {
 }
 
 .clothing-card {
+    position: relative;
     background: #ffffff;
     border: 1px solid #e5e2dd;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -557,6 +558,55 @@ body {
     color: #4b4743;
     font-size: 13px;
     font-weight: 500;
+}
+
+/* Delete clothing item button */
+.delete-item-form {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 5;
+}
+
+.delete-item-button {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid #e5e2dd;
+    border-radius: 50%;
+    color: #8a847e;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.delete-item-button:hover {
+    background: #2f2c29;
+    color: #ffffff;
+}
+
+/* Delete saved outfit button */
+.delete-outfit-button {
+    margin-top: 12px;
+    padding: 7px 12px;
+    background: transparent;
+    border: 1px solid #e5e2dd;
+    border-radius: 5px;
+    color: #8a847e;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.delete-outfit-button:hover {
+    background: #2f2c29;
+    border-color: #2f2c29;
+    color: #ffffff;
 }
 
 .empty-closet {
