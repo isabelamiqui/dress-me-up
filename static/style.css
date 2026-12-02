@@ -1096,3 +1096,31 @@ main[style*="max-width: 800px"] > p[style*="white-space"] {
     height: 120px;
     margin: 0;
 }
+/* Button used to move items into and out of the laundry basket */
+.laundry-button {
+    margin: 0 12px 12px;
+    padding: 6px 10px;
+    background: #f7f6f3;
+    border: 1px solid #d8d3cd;
+    border-radius: 5px;
+    color: #4b4743;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.laundry-button:hover {
+    background: #eeece8;
+}
+
+.laundry-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 48px;
+}
+
+@media (max-width: 600px) {
+    .laundry-container {
+        padding: 0 18px 35px;
+    }
+}

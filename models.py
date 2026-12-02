@@ -24,6 +24,9 @@ class Item(db.Model):
     formality = db.Column(db.String(50), nullable=True)
     season = db.Column(db.String(50), nullable=True)
 
+        # Column used to know if the clothing item is in the laundry basket.
+    in_laundry = db.Column(db.Boolean, nullable=False, default=False)
+
 class Outfit(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
