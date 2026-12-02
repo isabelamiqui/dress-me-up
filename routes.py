@@ -53,33 +53,6 @@ def register_routes(app):
             "saved-outfits.html",
             outfits=outfits
         )
-
-    # Delete a clothing item from the user's closet.
-    @app.route("/delete-item/<int:item_id>", methods=["POST"])
-    @login_required
-    def delete_item(item_id):
-        try:
-            services.delete_item(item_id, current_user.id)
-            flash("Clothing item deleted.", "success")
-
-        except ValueError as e:
-            flash(str(e), "error")
-
-        return redirect(url_for("home"))
-
-
-    # Delete a saved outfit.
-    @app.route("/delete-outfit/<int:outfit_id>", methods=["POST"])
-    @login_required
-    def delete_outfit(outfit_id):
-        try:
-            services.delete_outfit(outfit_id, current_user.id)
-            flash("Outfit deleted.", "success")
-
-        except ValueError as e:
-            flash(str(e), "error")
-
-        return redirect(url_for("saved_outfits"))
     
      # Save an outfit
     @app.route("/save-outfit", methods=["POST"])
