@@ -978,6 +978,88 @@ body {
     background: #4a4642;
 }
 
+.saved-dialog-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(25, 30, 28, 0.58);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.saved-dialog-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.saved-dialog {
+    width: 100%;
+    max-width: 460px;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #e3e0db;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.24);
+    transform: translateY(8px) scale(0.98);
+    transition: transform 0.2s ease;
+}
+
+.saved-dialog-overlay.show .saved-dialog {
+    transform: translateY(0) scale(1);
+}
+
+.saved-dialog h2 {
+    color: #2f2c29;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.saved-dialog p {
+    margin-top: 14px;
+    color: #4b4743;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.saved-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 24px;
+}
+
+.saved-dialog-button {
+    min-width: 88px;
+    padding: 10px 20px;
+    background: #2f2c29;
+    border: 1px solid #2f2c29;
+    border-radius: 6px;
+    color: #ffffff;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.saved-dialog-button:hover {
+    background: #4a4642;
+    transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .saved-dialog-overlay,
+    .saved-dialog,
+    .saved-dialog-button {
+        transition: none;
+    }
+}
+
 /* Responsive Layout */
 
 @media (max-width: 1100px) {

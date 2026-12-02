@@ -538,6 +538,27 @@
 
     </main>
 
+    <div
+        class="saved-dialog-overlay"
+        id="outfitSavedDialog"
+        aria-hidden="true"
+    >
+        <section
+            class="saved-dialog"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="outfitSavedTitle"
+            aria-describedby="outfitSavedMessage"
+        >
+            <h2 id="outfitSavedTitle">Dress Me Up</h2>
+            <p id="outfitSavedMessage">Outfit saved successfully!</p>
+            <div class="saved-dialog-actions">
+                <button type="button" class="saved-dialog-button" id="closeOutfitSavedDialog">
+                    OK
+                </button>
+            </div>
+        </section>
+    </div>
 
     <script>
 
@@ -550,6 +571,22 @@
         const outfitNameInput = document.getElementById("outfitName");
         const closeOutfitNameButton = document.getElementById("closeOutfitNameButton");
         const cancelOutfitNameButton = document.getElementById("cancelOutfitNameButton");
+        const outfitSavedDialog = document.getElementById("outfitSavedDialog");
+        const closeOutfitSavedDialogButton = document.getElementById("closeOutfitSavedDialog");
+
+        function openOutfitSavedDialog() {
+            outfitSavedDialog.classList.add("show");
+            outfitSavedDialog.setAttribute("aria-hidden", "false");
+            closeOutfitSavedDialogButton.focus();
+        }
+
+        function closeOutfitSavedDialog() {
+            outfitSavedDialog.classList.remove("show");
+            outfitSavedDialog.setAttribute("aria-hidden", "true");
+            saveOutfitButton.focus();
+        }
+
+        closeOutfitSavedDialogButton.addEventListener("click", closeOutfitSavedDialog);
 
         function openUploadModal() {
             uploadModal.classList.add("show");
@@ -601,6 +638,12 @@
             if (event.key === "Escape") {
                 closeUploadModal();
                 closeOutfitNameModal();
+                if (outfitSavedDialog.classList.contains("show")) {
+                    closeOutfitSavedDialog();
+                }
+            } else if (event.key === "Tab" && outfitSavedDialog.classList.contains("show")) {
+                event.preventDefault();
+                closeOutfitSavedDialogButton.focus();
             }
 
         });
@@ -843,7 +886,7 @@ async function saveOutfit(outfitName) {
             throw new Error(result.error || "Unable to save outfit.");
         }
 
-        alert("Outfit saved successfully!");
+        openOutfitSavedDialog();
 
     } catch (error) {
 
