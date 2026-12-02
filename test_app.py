@@ -205,8 +205,8 @@ def test_registration_creates_a_user(client):
     response = client.post("/register", data={
         "name": "New User",
         "email": "new@example.com",
-        "password": "password123",
-        "confirm_password": "password123",
+        "password": "Password123!",
+        "confirm_password": "Password123!",
     })
 
     assert response.status_code == 302
@@ -216,7 +216,7 @@ def test_registration_creates_a_user(client):
         user = User.query.filter_by(email="new@example.com").first()
         assert user is not None
         assert user.name == "New User"
-        assert user.password_hash != "password123"
+        assert user.password_hash != "Password123!"
 
 # This is a test to make sure that the registration page does not allow invalid data to be submitted.
 def test_registration_rejects_invalid_data(client):
@@ -238,8 +238,8 @@ def test_registration_accepts_valid_email_format(client):
     response = client.post("/register", data={
         "name": "Valid Email User",
         "email": "  Valid.User@Example.COM  ",
-        "password": "password123",
-        "confirm_password": "password123",
+        "password": "Password123!",
+        "confirm_password": "Password123!",
     })
 
     assert response.status_code == 302
@@ -264,8 +264,8 @@ def test_registration_accepts_password_at_minimum_length(client):
     response = client.post("/register", data={
         "name": "Eight Char",
         "email": "eight@example.com",
-        "password": "12345678",
-        "confirm_password": "12345678",
+        "password": "Abcdef1!",
+        "confirm_password": "Abcdef1!",
     })
 
     assert response.status_code == 302
@@ -291,8 +291,8 @@ def test_registration_rejects_mismatched_passwords(client):
     response = client.post("/register", data={
         "name": "Mismatch",
         "email": "mismatch@example.com",
-        "password": "password123",
-        "confirm_password": "password456",
+        "password": "Password123!",
+        "confirm_password": "Password456!",
     })
 
     assert response.status_code == 200
@@ -305,8 +305,8 @@ def test_registration_rejects_duplicate_email(client):
     registration = {
         "name": "Duplicate",
         "email": "duplicate@example.com",
-        "password": "password123",
-        "confirm_password": "password123",
+        "password": "Password123!",
+        "confirm_password": "Password123!",
     }
     assert client.post("/register", data=registration).status_code == 302
 
@@ -314,6 +314,42 @@ def test_registration_rejects_duplicate_email(client):
 
     assert response.status_code == 200
     assert b"This email is already in use" in response.data
+
+# Unit test for checking that a password without an uppercase letter is rejected during registration.
+def test_registration_rejects_password_without_uppercase(client):
+    response = client.post("/register", data={
+        "name": "No Upper",
+        "email": "noupper@example.com",
+        "password": "password1!",
+        "confirm_password": "password1!",
+    })
+
+    assert response.status_code == 200
+    assert b"uppercase letter" in response.data
+
+# Unit test for checking that a password without a number is rejected during registration.
+def test_registration_rejects_password_without_number(client):
+    response = client.post("/register", data={
+        "name": "No Number",
+        "email": "nonumber@example.com",
+        "password": "Password!",
+        "confirm_password": "Password!",
+    })
+
+    assert response.status_code == 200
+    assert b"at least one number" in response.data
+
+# Unit test for checking that a password without a special character is rejected during registration.
+def test_registration_rejects_password_without_special_character(client):
+    response = client.post("/register", data={
+        "name": "No Special",
+        "email": "nospecial@example.com",
+        "password": "Password1",
+        "confirm_password": "Password1",
+    })
+
+    assert response.status_code == 200
+    assert b"special character" in response.data 
 
 # Tests used for making sure that the login page only accepts valid credentials.
 def test_login_accepts_valid_credentials(client, test_user):

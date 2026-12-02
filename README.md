@@ -3,8 +3,17 @@
 # Accessing Web App
 **Live app:** https://capstone-capstone-project-group-6.onrender.com
 
-The app is hosted on Render and is open to anyone with the link. No login or installation is needed. Open it in any web browser.
+The app is hosted on Render and is open to anyone with the link. No installation is needed. Open it in any web browser and create an account to start using it.
 **Note:** Since the application runs on the free tier, it might take about 15 minutes to start up due to inactivity. It will load eventually if stuck at first.
+
+# Password Requirements
+To create an account, passwords must:
+- Be at least 8 characters long
+- Include at least one uppercase letter
+- Include at least one number
+- Include at least one special character (for example: ! @ # $)
+
+If a password does not meet one of these rules, the app shows a message explaining what is missing and the account is not created.
 
 # For running locally
 1. Install the required libraries (only needed once):
@@ -37,6 +46,8 @@ From the project folder, run:
 ```
 python -m pytest
 ```
+**Note:** If you get an error about `hashlib` and `scrypt`, your computer is using an older version of Python. Run the tests with `python3 -m pytest` instead.
+
 ### IMPORTANT: All tests are documented in docs/tests.md
 
 ## Demonstration Videos
