@@ -189,31 +189,3 @@ def register_routes(app):
             return redirect(url_for("stylist"))
 
         return redirect(url_for("saved_outfits"))
-
-    # Laundry basket page
-    @app.route("/laundry")
-    @login_required
-    def laundry():
-        items = services.get_laundry_items(current_user.id)
-        return render_template("laundry.html", items=items)
-
-    # Moves an item from the closet to the laundry basket
-    @app.route("/laundry/add/<int:item_id>", methods=["POST"])
-    @login_required
-    def add_to_laundry(item_id):
-        try:
-            services.set_laundry(item_id, current_user.id, True)
-        except ValueError as e:
-            flash(str(e), "error")
-        return redirect(url_for("home"))
-
-    # Moves an item from the laundry basket back to the closet
-    @app.route("/laundry/remove/<int:item_id>", methods=["POST"])
-    @login_required
-    def remove_from_laundry(item_id):
-        try:
-            services.set_laundry(item_id, current_user.id, False)
-        except ValueError as e:
-            flash(str(e), "error")
-        return redirect(url_for("laundry"))
-     

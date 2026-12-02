@@ -53,13 +53,6 @@
             </a>
 
             <a
-            href="{{ url_for('laundry') }}"
-            class="nav-link"
-        >
-            Laundry
-        </a>
-
-            <a
                 href="{{ url_for('about') }}"
                 class="nav-link"
             >
@@ -465,10 +458,6 @@
                             <div class="clothing-name">
                                 {{ item.item_name }}
                             </div>
-                            <!-- Button to move this item to the laundry basket -->
-                            <form action="{{ url_for('add_to_laundry', item_id=item.id) }}" method="POST">
-                                <button type="submit" class="laundry-button">Move to laundry</button>
-                            </form>
 
                         </div>
 

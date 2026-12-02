@@ -14,14 +14,6 @@
 * A clothing item without a photo is not saved, and the page keeps working.
 * A clothing item with a photo is saved to the database.
 
-**Laundry ('test_app.py)**
-* Laundry page lists only items in the laundry basket.
-* Laundry page only lists clothing items assigned to a user.
-* The laundry page cannot accept a clothing item from another user.
-* A user's clothing item can be moved into laundry and back to the closet.
-* A user cannot move another user's items into or out of laundry.
-* User cannot access the laundry page unless they are logged in.
-
 **AI Stylist (`test_app.py`)**
 * Test for making sure navigation links work.
 * Test to make sure that the describe closet function returns a message if the closet is empty.
@@ -81,11 +73,3 @@
 3. The stylist AI returns a reply.
 4. The page displays the submitted message and reply.
 5. The test passes when the response is successful and the expected message and reply are displayed.
-
-**Test for checking that clothing items do move between the closet and laundry basket**
-
-1. An authenticated user's clothing item is created and appears in the closet.
-2. The clothing item is moved to the laundry basket.
-3. The clothing item does not show up in the closet and appears on the laundry page.
-4. The clothing item is moved back into the closet.
-5. The clothing item appears in the closet and no longer shows up in the laundry page.
