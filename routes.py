@@ -102,6 +102,12 @@ def register_routes(app):
                 raise ValueError("Please enter a valid email")
             if len(password) < 8:
                 raise ValueError("Password must be at least 8 characters")
+            if not re.search(r"[A-Z]", password):
+                raise ValueError("Password must include at least one uppercase letter")
+            if not re.search(r"[0-9]", password):
+                raise ValueError("Password must include at least one number")
+            if not re.search(r"[^A-Za-z0-9]", password):
+                raise ValueError("Password must include at least one special character (like ! @ # $)")
             if password != confirm_password:
                 raise ValueError("Passwords do not match")
 

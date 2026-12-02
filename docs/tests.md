@@ -39,6 +39,9 @@
 * Check that a password below the minimum length is rejected during registration.
 * Check that mismatched passwords are rejected during registration.
 * Check that duplicate emails are rejected during registration.
+* Check that a password without an uppercase letter is rejected during registration.
+* Check that a password without a number is rejected during registration.
+* Check that a password without a special character is rejected during registration.
 
 **Outfit builder (`test_outfits.py`)**
 * Saving an outfit stores it's name and position.
