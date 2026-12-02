@@ -154,7 +154,8 @@ def register_routes(app):
                 try:
                     ai_reply, item_ids = services.ask_stylist(current_user.id, user_message)
                     suggested_items = [item for item in services.get_all_items(current_user.id) if item.id in item_ids]
-                except Exception:
+                except Exception as e:
+                    print(f"AI stylist error: {e}", flush=True)
                     ai_reply = "Sorry, the AI stylist is not available right now. Please try again."
 
         return render_template("stylist.html", user_message=user_message, ai_reply=ai_reply, suggested_items=suggested_items)
