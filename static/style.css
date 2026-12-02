@@ -1112,3 +1112,15 @@ main[style*="max-width: 800px"] > p[style*="white-space"] {
 .laundry-button:hover {
     background: #eeece8;
 }
+
+.laundry-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 48px;
+}
+
+@media (max-width: 600px) {
+    .laundry-container {
+        padding: 0 18px 35px;
+    }
+}

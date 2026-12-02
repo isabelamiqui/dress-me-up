@@ -1,11 +1,19 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Laundry Basket - Dress Me Up</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap"
+        rel="stylesheet"
+    >
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <!-- Same navigation bar used on the other pages -->
     <header class="navbar">
         <a href="{{ url_for('home') }}" class="logo">Dress Me Up</a>
         <nav class="nav-links">
@@ -16,36 +24,37 @@
             <a href="{{ url_for('about') }}" class="nav-link">About</a>
         </nav>
         <div class="nav-right">
-            <a href="{{ url_for('logout') }}" class="logout-button">Log Out</a>
+            <a href="{{ url_for('logout') }}" class="logout-button">
+                Log Out
+            </a>
         </div>
     </header>
+
     <section class="page-header">
         <h1 class="page-title">Laundry Basket</h1>
         <p class="page-subtitle">Items here are hidden from your closet and from the AI stylist.</p>
     </section>
-    <main style="max-width: 1100px; margin: 0 auto; padding: 0 24px 48px;">
 
-    <div class="clothing-grid">
-        {% if items %}
-            {% for item in items %}
-                <div class="clothing-card">
-                    <img class="clothing-image" src="{{ item.image_name }}" alt="{{ item.item_name }}">
-                    <div class="clothing-name">{{ item.item_name }}</div>
+    <main class="laundry-container">
+        <div class="clothing-grid">
+            {% if items %}
+                {% for item in items %}
+                    <div class="clothing-card">
+                        <img class="clothing-image" src="{{ item.image_name }}" alt="{{ item.item_name }}">
+                        <div class="clothing-name">{{ item.item_name }}</div>
 
-                    <!-- Button to move this item back to the closet -->
-                    <form action="{{ url_for('remove_from_laundry', item_id=item.id) }}" method="POST">
-                        <button type="submit" class="laundry-button">Move back to closet</button>
-                    </form>
+                        <form action="{{ url_for('remove_from_laundry', item_id=item.id) }}" method="POST">
+                            <button type="submit" class="laundry-button">Move back to closet</button>
+                        </form>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-closet">
+                    <h3>Your laundry basket is empty</h3>
+                    <p>Items you move to the laundry will show up here.</p>
                 </div>
-            {% endfor %}
-        {% else %}
-            <div class="empty-closet">
-                <h3>Your laundry basket is empty</h3>
-                <p>Items you move to the laundry will show up here.</p>
-            </div>
-        {% endif %}
-    </div>
-
-</main>
+            {% endif %}
+        </div>
+    </main>
 </body>
 </html>
