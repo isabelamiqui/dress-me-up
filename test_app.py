@@ -184,7 +184,7 @@ def test_ask_stylist_uses_expected_gemini_model(test_user):
         services.ask_stylist(test_user, "Suggest something.")
 
         call = mock_client_factory.return_value.models.generate_content.call_args
-        assert call.kwargs["model"] == "gemini-4-hydrogen"
+        assert call.kwargs["model"] == "gemini-3.5-flash"
 
 # An integration test which is used to make sure that the stylist page submits a message and displays the reply from Gemini.
 def test_stylist_page_submits_message_and_displays_reply(logged_in_client, test_user):
