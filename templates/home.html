@@ -458,7 +458,21 @@
                             <div class="clothing-name">
                                 {{ item.item_name }}
                             </div>
-
+                            <form
+                                method="POST"
+                                action="{{ url_for('delete_item', item_id=item.id) }}"
+                                class="delete-item-form"
+                                onsubmit="return confirm('Delete this clothing item? It will also be removed from saved outfits.');"
+                            >
+                                <button
+                                    type="submit"
+                                    class="delete-item-button"
+                                    draggable="false"
+                                    aria-label="Delete {{ item.item_name }}"
+                                >
+                                    &times;
+                                </button>
+                            </form>
                         </div>
 
                     {% endfor %}

@@ -24,6 +24,12 @@ class Item(db.Model):
     formality = db.Column(db.String(50), nullable=True)
     season = db.Column(db.String(50), nullable=True)
 
+    outfit_links = db.relationship(
+        "OutfitItem",
+        back_populates="clothing_item",
+        cascade="all, delete-orphan"
+    )
+
 class Outfit(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
@@ -45,4 +51,7 @@ class OutfitItem(db.Model):
     width = db.Column(db.Float, nullable=False, default=160)
     height = db.Column(db.Float, nullable=False, default=160)
 
-    clothing_item = db.relationship("Item")
+    clothing_item = db.relationship(
+    "Item",
+    back_populates="outfit_links"
+    )
