@@ -115,9 +115,23 @@ def add_item(
     db.session.commit()
     return new_item
 
-# Functions to retrieve only the items that belong to one user.
+# Functions to retrieve only the items that belong to one user and are not in the laundry basket.
 def get_all_items(user_id):
-    return Item.query.filter_by(user_id=user_id).all()
+    return Item.query.filter_by(user_id=user_id, in_laundry=False).all()
+
+# Function to retrieve only the items that one user moved to the laundry basket.
+def get_laundry_items(user_id):
+    return Item.query.filter_by(user_id=user_id, in_laundry=True).all()
+
+# Function to move a clothing item into or out of the laundry basket. It only works if the item belongs to the user.
+def set_laundry(item_id, user_id, in_laundry):
+    item = Item.query.filter_by(id=item_id, user_id=user_id).first()
+    if not item:
+        raise ValueError("You can only move items from your own closet.")
+
+    item.in_laundry = in_laundry
+    db.session.commit()
+    return item
 
 # Function to save an outfit and its clothing items to the database.
 def save_outfit(outfit_name, outfit_items, user_id):
@@ -225,3 +239,5 @@ User's message:
     item_ids = [item_id for item_id in result.get("item_ids", []) if item_id in closet_ids]
 
     return result.get("reply", ""), item_ids
+
+   
