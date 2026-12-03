@@ -559,6 +559,42 @@ body {
     font-weight: 500;
 }
 
+.clothing-card > form {
+    margin: 0 12px 12px;
+}
+
+.laundry-button {
+    display: block;
+    width: 100%;
+    padding: 9px 10px;
+    background: #f7f6f3;
+    border: 1px solid #d8d3cd;
+    border-radius: 5px;
+    color: #5f5953;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.laundry-button:hover {
+    background: #2f2c29;
+    border-color: #2f2c29;
+    color: #ffffff;
+}
+
+.laundry-button:focus-visible {
+    outline: 2px solid #8d8378;
+    outline-offset: 2px;
+}
+
+.laundry-container {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 10px 40px 50px;
+}
+
 .empty-closet {
     grid-column: 1 / -1;
     padding: 70px 30px;
@@ -1052,11 +1088,77 @@ body {
     transform: translateY(-1px);
 }
 
+.loading-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(25, 30, 28, 0.58);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.loading-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.loading-card {
+    width: 100%;
+    max-width: 360px;
+    padding: 32px 28px;
+    background: #ffffff;
+    border: 1px solid #e3e0db;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.24);
+    text-align: center;
+}
+
+.loading-spinner {
+    display: block;
+    width: 38px;
+    height: 38px;
+    margin: 0 auto 18px;
+    border: 3px solid #e8e5e0;
+    border-top-color: #2f2c29;
+    border-radius: 50%;
+    animation: loading-spin 0.8s linear infinite;
+}
+
+.loading-card h2 {
+    color: #2f2c29;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.loading-card p {
+    margin-top: 8px;
+    color: #77716b;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+@keyframes loading-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .saved-dialog-overlay,
     .saved-dialog,
-    .saved-dialog-button {
+    .saved-dialog-button,
+    .loading-overlay {
         transition: none;
+    }
+
+    .loading-spinner {
+        animation: none;
     }
 }
 
@@ -1073,6 +1175,10 @@ body {
         padding: 10px 25px 35px;
     }
 
+    .laundry-container {
+        padding: 10px 25px 35px;
+    }
+
     .saved-outfits-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 15px;
@@ -1082,6 +1188,11 @@ body {
 @media (max-width: 480px) {
     .saved-outfits-grid {
         grid-template-columns: 1fr;
+    }
+
+    .laundry-container .clothing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
     }
 }
 

@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Stylist - Dress Me Up</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
@@ -25,7 +27,7 @@
     </section>
     <main style="max-width: 800px; margin: 0 auto; padding: 0 24px 48px;">
 
-    <form method="POST">
+    <form method="POST" id="stylistForm">
         <input type="text" name="message" placeholder="Ex: I need a casual outfit for dinner" required>
         <button type="submit" class="upload-button">Ask</button>
     </form>
@@ -53,7 +55,7 @@
                 {% endfor %}
             </div>
 
-            <form method="POST" action="{{ url_for('save_ai_outfit') }}" style="display: flex; gap: 10px;">
+            <form method="POST" action="{{ url_for('save_ai_outfit') }}" id="saveSuggestedOutfitForm" style="display: flex; gap: 10px;">
                 {% for item in suggested_items %}
                     <input type="hidden" name="item_ids" value="{{ item.id }}">
                 {% endfor %}
@@ -66,5 +68,40 @@
     {% endif %}
 
 </main>
+    <div
+        class="loading-overlay"
+        id="loadingOverlay"
+        aria-hidden="true"
+    >
+        <div class="loading-card" role="status" aria-live="polite" aria-atomic="true">
+            <span class="loading-spinner" aria-hidden="true"></span>
+            <h2 id="loadingTitle">Please wait</h2>
+            <p id="loadingMessage">Your request is being processed.</p>
+        </div>
+    </div>
+
+    <script>
+        const loadingOverlay = document.getElementById("loadingOverlay");
+        const loadingTitle = document.getElementById("loadingTitle");
+        const loadingMessage = document.getElementById("loadingMessage");
+
+        function showLoadingScreen(title, message) {
+            loadingTitle.textContent = title;
+            loadingMessage.textContent = message;
+            loadingOverlay.classList.add("show");
+            loadingOverlay.setAttribute("aria-hidden", "false");
+        }
+
+        document.getElementById("stylistForm").addEventListener("submit", function() {
+            showLoadingScreen("Styling your look", "Waiting for your AI Stylist's response...");
+        });
+
+        const saveSuggestedOutfitForm = document.getElementById("saveSuggestedOutfitForm");
+        if (saveSuggestedOutfitForm) {
+            saveSuggestedOutfitForm.addEventListener("submit", function() {
+                showLoadingScreen("Saving outfit", "Saving your suggested outfit...");
+            });
+        }
+    </script>
 </body>
 </html>

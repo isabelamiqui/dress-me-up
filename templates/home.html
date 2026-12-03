@@ -571,9 +571,22 @@
         </section>
     </div>
 
+    <div
+        class="loading-overlay"
+        id="loadingOverlay"
+        aria-hidden="true"
+    >
+        <div class="loading-card" role="status" aria-live="polite" aria-atomic="true">
+            <span class="loading-spinner" aria-hidden="true"></span>
+            <h2 id="loadingTitle">Please wait</h2>
+            <p id="loadingMessage">Your request is being processed.</p>
+        </div>
+    </div>
+
     <script>
 
         const uploadModal = document.getElementById("uploadModal");
+        const uploadForm = uploadModal.querySelector("form");
         const openUploadButton = document.getElementById("openUploadButton");
         const closeUploadButton = document.getElementById("closeUploadButton");
         const cancelUploadButton = document.getElementById("cancelUploadButton");
@@ -584,6 +597,25 @@
         const cancelOutfitNameButton = document.getElementById("cancelOutfitNameButton");
         const outfitSavedDialog = document.getElementById("outfitSavedDialog");
         const closeOutfitSavedDialogButton = document.getElementById("closeOutfitSavedDialog");
+        const loadingOverlay = document.getElementById("loadingOverlay");
+        const loadingTitle = document.getElementById("loadingTitle");
+        const loadingMessage = document.getElementById("loadingMessage");
+
+        function showLoadingScreen(title, message) {
+            loadingTitle.textContent = title;
+            loadingMessage.textContent = message;
+            loadingOverlay.classList.add("show");
+            loadingOverlay.setAttribute("aria-hidden", "false");
+        }
+
+        function hideLoadingScreen() {
+            loadingOverlay.classList.remove("show");
+            loadingOverlay.setAttribute("aria-hidden", "true");
+        }
+
+        uploadForm.addEventListener("submit", function() {
+            showLoadingScreen("Uploading photo", "Adding your clothing item to the closet...");
+        });
 
         function openOutfitSavedDialog() {
             outfitSavedDialog.classList.add("show");
@@ -880,6 +912,7 @@ async function saveOutfit(outfitName) {
 
     try {
 
+        showLoadingScreen("Saving outfit", "Saving your outfit...");
         const response = await fetch("/save-outfit", {
             method: "POST",
             headers: {
@@ -897,10 +930,12 @@ async function saveOutfit(outfitName) {
             throw new Error(result.error || "Unable to save outfit.");
         }
 
+        hideLoadingScreen();
         openOutfitSavedDialog();
 
     } catch (error) {
 
+        hideLoadingScreen();
         console.error("Error saving outfit:", error);
         alert("Something went wrong while saving your outfit.");
 
