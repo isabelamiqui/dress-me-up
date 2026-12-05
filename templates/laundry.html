@@ -46,6 +46,15 @@
                         <form action="{{ url_for('remove_from_laundry', item_id=item.id) }}" method="POST">
                             <button type="submit" class="laundry-button">Move back to closet</button>
                         </form>
+
+                        <form
+                            action="{{ url_for('delete_clothing_item', item_id=item.id) }}"
+                            method="POST"
+                            onsubmit="return confirm('Are you sure you want to permanently delete this clothing item?');"
+                        >
+                            <input type="hidden" name="return_to" value="laundry">
+                            <button type="submit" class="delete-button">Delete item</button>
+                        </form>
                     </div>
                 {% endfor %}
             {% else %}

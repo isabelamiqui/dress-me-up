@@ -3,6 +3,7 @@ import json
 from io import BytesIO
 import requests
 
+from urllib.parse import unquote, urlparse
 from supabase import create_client
 from google import genai
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -132,6 +133,85 @@ def set_laundry(item_id, user_id, in_laundry):
     item.in_laundry = in_laundry
     db.session.commit()
     return item
+
+# Extracts the storage file path from a Supabase public image URL.
+def get_storage_image_path(image_url):
+    if not image_url:
+        return None
+
+    parsed_url = urlparse(image_url)
+    storage_prefix = f"/storage/v1/object/public/{BUCKET_NAME}/"
+
+    if storage_prefix not in parsed_url.path:
+        return None
+
+    image_path = parsed_url.path.split(storage_prefix, 1)[1]
+
+    return unquote(image_path) if image_path else None
+
+
+# Permanently deletes a clothing item belonging to the user.
+def delete_item(item_id, user_id):
+    item = Item.query.filter_by(id=item_id, user_id=user_id).first()
+
+    if not item:
+        raise ValueError("You can only delete items from your own closet.")
+
+    # Save the image path before deleting the database record.
+    image_path = get_storage_image_path(item.image_name)
+
+    try:
+        # Remove references to this item from saved outfits.
+        OutfitItem.query.filter_by(item_id=item.id).delete(
+            synchronize_session=False
+        )
+
+        # Delete the clothing item itself.
+        db.session.delete(item)
+        db.session.commit()
+
+    except Exception:
+        db.session.rollback()
+        raise
+
+    # Attempt to remove the image from Supabase Storage.
+    # A storage failure should not undo the database deletion.
+    if image_path:
+        try:
+            supabase = get_supabase()
+            supabase.storage.from_(BUCKET_NAME).remove([image_path])
+            return True
+        except Exception:
+            return False
+
+    return False
+
+
+# Permanently deletes a saved outfit belonging to the user.
+def delete_outfit(outfit_id, user_id):
+    outfit = Outfit.query.filter_by(
+        id=outfit_id,
+        user_id=user_id
+    ).first()
+
+    if not outfit:
+        raise ValueError("You can only delete your own saved outfits.")
+
+    try:
+        # Remove the outfit's clothing-item references first.
+        OutfitItem.query.filter_by(outfit_id=outfit.id).delete(
+            synchronize_session=False
+        )
+
+        # Delete the saved outfit.
+        db.session.delete(outfit)
+        db.session.commit()
+
+    except Exception:
+        db.session.rollback()
+        raise
+
+    return True
 
 # Function to save an outfit and its clothing items to the database.
 def save_outfit(outfit_name, outfit_items, user_id):

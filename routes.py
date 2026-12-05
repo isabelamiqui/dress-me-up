@@ -223,4 +223,48 @@ def register_routes(app):
         except ValueError as e:
             flash(str(e), "error")
         return redirect(url_for("laundry"))
+
+        # Permanently deletes a clothing item from the closet or laundry basket.
+    @app.route("/item/delete/<int:item_id>", methods=["POST"])
+    @login_required
+    def delete_clothing_item(item_id):
+        return_to = request.form.get("return_to", "home")
+
+        try:
+            services.delete_item(item_id, current_user.id)
+            flash("Clothing item deleted successfully.", "success")
+
+        except ValueError as e:
+            flash(str(e), "error")
+
+        except Exception as e:
+            from extensions import db
+            db.session.rollback()
+            print(f"Item deletion error: {e}", flush=True)
+            flash("Something went wrong while deleting the clothing item.", "error")
+
+        # Only allow redirects to these two known pages.
+        if return_to == "laundry":
+            return redirect(url_for("laundry"))
+
+        return redirect(url_for("home"))
+
+    # Permanently deletes a saved outfit.
+    @app.route("/outfit/delete/<int:outfit_id>", methods=["POST"])
+    @login_required
+    def delete_saved_outfit(outfit_id):
+        try:
+            services.delete_outfit(outfit_id, current_user.id)
+            flash("Saved outfit deleted successfully.", "success")
+
+        except ValueError as e:
+            flash(str(e), "error")
+
+        except Exception as e:
+            from extensions import db
+            db.session.rollback()
+            print(f"Outfit deletion error: {e}", flush=True)
+            flash("Something went wrong while deleting the outfit.", "error")
+
+        return redirect(url_for("saved_outfits"))
      

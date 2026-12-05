@@ -116,6 +116,16 @@
                                 clothing item{% if outfit.items|length != 1 %}s{% endif %}
                             </p>
 
+                            <form
+                                action="{{ url_for('delete_saved_outfit', outfit_id=outfit.id) }}"
+                                method="POST"
+                                onsubmit="return confirm('Are you sure you want to permanently delete this saved outfit?');"
+                            >
+                                <button type="submit" class="delete-button">
+                                    Delete outfit
+                                </button>
+                            </form>
+
                         </div>
 
                     </div>

@@ -589,6 +589,37 @@ body {
     outline-offset: 2px;
 }
 
+/* Delete buttons for clothing items and saved outfits */
+.delete-button {
+    display: block;
+    width: 100%;
+    padding: 9px 10px;
+    background: #faf4f3;
+    border: 1px solid #e5ceca;
+    border-radius: 5px;
+    color: #96645f;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.delete-button:hover {
+    background: #96645f;
+    border-color: #96645f;
+    color: #ffffff;
+}
+
+.delete-button:focus-visible {
+    outline: 2px solid #96645f;
+    outline-offset: 2px;
+}
+
+.saved-outfit-info form {
+    margin-top: 12px;
+}
+
 .laundry-container {
     max-width: 1500px;
     margin: 0 auto;
