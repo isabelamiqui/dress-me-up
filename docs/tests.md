@@ -63,6 +63,14 @@
 * Test for making sure that the saved outfits page displays multiple outfits alongside their clothing items correctly.
 * A test which is used to make sure that the resized dimension of an outfit item is saved in the database.
 
+**Delete functionality (`test_deletion.py`)**
+* Deleting a clothing item removes the item without deleting an outfit.
+* Deleting a clothing item removes its image from Supabase.
+* A Supabase failure does not undo the clothing item database deletion.
+* A user cannot delete another user's clothing item.
+* Deleting an outfit does not delete items alongside it.
+* A user cannot delete another user's saved outfit.
+
 ## Integration Tests
 
 **Test for checking that clothing items are correctly stored**
@@ -92,3 +100,11 @@
 3. The clothing item does not show up in the closet and appears on the laundry page.
 4. The clothing item is moved back into the closet.
 5. The clothing item appears in the closet and no longer shows up in the laundry page.
+
+**Test for checking that clothing items and saved outfits can be deleted**
+
+1. A logged-in user creates a clothing item and saves an outfit which contains it.
+2. The item is deleted and the user is redirected to the home page.
+3. The item and its outfit reference no longer exist in the database.
+4. The saved outfit is deleted and the user is redirected to the saved outfits page.
+5. The outfit and its references no longer exist in the database.
