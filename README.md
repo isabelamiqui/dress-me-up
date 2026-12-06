@@ -55,7 +55,7 @@ Development Checkpoint 1 Video Link: https://youtu.be/nW2ewNMkM2I
 
 Development Checkpoint 2 Video Link: https://youtu.be/kdhmdWwFE00
 
-User Documentation Video Link: 
+User Documentation Video Link: https://youtu.be/HdBQLAUwN5I
 
 Technical Documentation Video Link: https://youtu.be/BjcnIjoSNg0
 
