@@ -125,6 +125,12 @@ body {
     color: #397047;
 }
 
+.page-flash-messages {
+    max-width: 1100px;
+    margin: 16px auto 0;
+    padding: 0 20px;
+}
+
 .navbar {
     display: flex;
     align-items: center;
@@ -1097,6 +1103,7 @@ body {
 .saved-dialog-actions {
     display: flex;
     justify-content: flex-end;
+    gap: 10px;
     margin-top: 24px;
 }
 
@@ -1117,6 +1124,16 @@ body {
 .saved-dialog-button:hover {
     background: #4a4642;
     transform: translateY(-1px);
+}
+
+.delete-confirmation-button {
+    background: #96645f;
+    border-color: #96645f;
+}
+
+.delete-confirmation-button:hover {
+    background: #7f514c;
+    border-color: #7f514c;
 }
 
 .loading-overlay {

@@ -1,5 +1,6 @@
 import os
 import json
+import uuid
 from io import BytesIO
 import requests
 
@@ -56,14 +57,14 @@ def remove_background(uploaded_file):
 
     return processed_image
 
-# Function to upload an image file to the Supabase Storage Bucket. If the file name already exists,
-# a number is appended at the end of the file name.
+# Upload each image to a unique path so browsers cannot reuse a deleted image's cached URL.
 def upload_image(uploaded_file):
     supabase = get_supabase()
 
     original_name = uploaded_file.filename
-    name, extension = os.path.splitext(original_name)
-    image_name = original_name
+    _, extension = os.path.splitext(original_name)
+    name = uuid.uuid4().hex
+    image_name = f"{name}{extension}"
     counter = 1
 
     while True:
@@ -319,5 +320,3 @@ User's message:
     item_ids = [item_id for item_id in result.get("item_ids", []) if item_id in closet_ids]
 
     return result.get("reply", ""), item_ids
-
-   

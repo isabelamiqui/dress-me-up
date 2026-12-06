@@ -14,6 +14,17 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="page-flash-messages" aria-live="polite">
+                {% for category, message in messages %}
+                    {% set flash_class = "success" if category == "deletion_success" else "error" if category == "deletion_error" else category %}
+                    <p class="flash flash-{{ flash_class }}" role="{% if 'error' in category %}alert{% else %}status{% endif %}">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
     <header class="navbar">
         <a href="{{ url_for('home') }}" class="logo">Dress Me Up</a>
         <nav class="nav-links">
@@ -50,7 +61,8 @@
                         <form
                             action="{{ url_for('delete_clothing_item', item_id=item.id) }}"
                             method="POST"
-                            onsubmit="return confirm('Are you sure you want to permanently delete this clothing item?');"
+                            class="delete-confirmation-form"
+                            data-confirmation-message="Are you sure you want to permanently delete this clothing item?"
                         >
                             <input type="hidden" name="return_to" value="laundry">
                             <button type="submit" class="delete-button">Delete item</button>
@@ -65,5 +77,76 @@
             {% endif %}
         </div>
     </main>
+    <div class="saved-dialog-overlay" id="deleteConfirmationDialog" aria-hidden="true">
+        <section
+            class="saved-dialog"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="deleteConfirmationTitle"
+            aria-describedby="deleteConfirmationMessage"
+        >
+            <h2 id="deleteConfirmationTitle">Confirm deletion</h2>
+            <p id="deleteConfirmationMessage"></p>
+            <div class="saved-dialog-actions">
+                <button type="button" class="cancel-button" id="cancelDeleteButton">Cancel</button>
+                <button type="button" class="saved-dialog-button delete-confirmation-button" id="confirmDeleteButton">Delete</button>
+            </div>
+        </section>
+    </div>
+    <script>
+        const deleteDialog = document.getElementById("deleteConfirmationDialog");
+        const deleteMessage = document.getElementById("deleteConfirmationMessage");
+        const cancelDeleteButton = document.getElementById("cancelDeleteButton");
+        const confirmDeleteButton = document.getElementById("confirmDeleteButton");
+        let pendingDeleteForm = null;
+        let deleteTrigger = null;
+
+        function closeDeleteDialog() {
+            deleteDialog.classList.remove("show");
+            deleteDialog.setAttribute("aria-hidden", "true");
+            pendingDeleteForm = null;
+            if (deleteTrigger) {
+                deleteTrigger.focus();
+                deleteTrigger = null;
+            }
+        }
+
+        document.querySelectorAll(".delete-confirmation-form").forEach(function(form) {
+            form.addEventListener("submit", function(event) {
+                event.preventDefault();
+                pendingDeleteForm = form;
+                deleteTrigger = event.submitter || form.querySelector(".delete-button");
+                deleteMessage.textContent = form.dataset.confirmationMessage;
+                deleteDialog.classList.add("show");
+                deleteDialog.setAttribute("aria-hidden", "false");
+                cancelDeleteButton.focus();
+            });
+        });
+
+        cancelDeleteButton.addEventListener("click", closeDeleteDialog);
+        confirmDeleteButton.addEventListener("click", function() {
+            if (pendingDeleteForm) {
+                HTMLFormElement.prototype.submit.call(pendingDeleteForm);
+            }
+        });
+
+        deleteDialog.addEventListener("click", function(event) {
+            if (event.target === deleteDialog) {
+                closeDeleteDialog();
+            }
+        });
+
+        document.addEventListener("keydown", function(event) {
+            if (!deleteDialog.classList.contains("show")) {
+                return;
+            }
+            if (event.key === "Escape") {
+                closeDeleteDialog();
+            } else if (event.key === "Tab") {
+                event.preventDefault();
+                (event.shiftKey ? confirmDeleteButton : cancelDeleteButton).focus();
+            }
+        });
+    </script>
 </body>
 </html>
