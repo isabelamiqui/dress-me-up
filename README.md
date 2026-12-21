@@ -1,65 +1,89 @@
-# Capstone Project Team 2
+Dress Me Up 👗
 
-# Accessing Web App
-**Live app:** https://capstone-capstone-project-group-6.onrender.com
+An AI stylist for the clothes you already own.
 
-The app is hosted on Render and is open to anyone with the link. No installation is needed. Open it in any web browser and create an account to start using it.
-**Note:** Since the application runs on the free tier, it might take about 15 minutes to start up due to inactivity. It will load eventually if stuck at first.
+Most people have a closet full of clothes and still feel like they have nothing to wear. Dress Me Up keeps your wardrobe in one place and uses AI to suggest outfits from what you already have, so you don't need to buy something new.
 
-# Password Requirements
-To create an account, passwords must:
-- Be at least 8 characters long
-- Include at least one uppercase letter
-- Include at least one number
-- Include at least one special character (for example: ! @ # $)
+Built by a team of three as our Senior Capstone Project at the University of West Florida (Fall 2026).
 
-If a password does not meet one of these rules, the app shows a message explaining what is missing and the account is not created.
+📺 Watch the demo (Isabela's portfolio) · User documentation video · Technical documentation video
 
-# For running locally
-1. Install the required libraries (only needed once):
+How it works
+Upload a photo of a piece of clothing and tag its type, color, pattern, formality and season.
+Browse your closet by category, or drag pieces into the Outfit Builder to make a look yourself.
+Ask the AI Stylist where you're going. It suggests an outfit using only the clothes in your closet.
+Confirm and save. The AI never saves anything on its own: it asks first, and only saves the outfit after you say yes.
+Features
+👚 Digital closet with photo uploads and categories
+🧩 Drag-and-drop Outfit Builder
+✨ AI Stylist chat powered by the Google Gemini API
+✅ Human-in-the-loop confirmation before the AI saves an outfit
+🧺 Laundry basket to hide pieces that are being washed from the closet and the AI Stylist
+🔐 User accounts with secure password hashing and password-strength rules
+🧪 Automated tests with pytest
+Built with
+Area	Tools
+Backend	Python, Flask, Flask-Login, SQLAlchemy
+Database and storage	Supabase (PostgreSQL + image storage)
+AI	Google Gemini API
+Testing	pytest
+Deployment	Render
+Collaboration	Git, GitHub, GitHub Projects
+Team
+Name	Role
+Isabela Miqui	Testing Lead → Security Lead. Built the AI Stylist chat with Gemini, the save-with-confirmation step, user login and accounts, password-strength rules, and the test setup.
+Sophia	Team Lead. Security, and the clothing categorization feature.
+Cameron Schuster	DevOps Lead. Database migration to Supabase, deployment on Render, and the laundry basket feature.
 
-```
+Course: CIS 4592 Senior Capstone Project, University of West Florida. Instructor: Dr. E.L. Fridge.
+
+Running it locally
+1. Install the required libraries (only needed once)
 pip install -r requirements.txt
-```
+2. Set up your environment
 
-2. Make sure to follow the .env.example file in order to set up Supabase database, a storage bucket called "clothing-images" should
-be created on Supabase as well.
+Copy the .env.example file to a new file called .env and fill in your own values:
 
-# Running the Application
-3. In order to run the application locally, use:
-```
+Your Supabase project URL and key. In Supabase, also create a storage bucket called clothing-images.
+Your Gemini API key (you can get a free one from Google AI Studio).
+A random SECRET_KEY for Flask.
+
+⚠️ Never commit your .env file. It holds your private keys.
+
+3. Start the app
 python app.py
-```
 
-4. Hold ctrl on Windows or command on Mac and click http://127.0.0.1:5000
+Then open http://127.0.0.1:5000 in your browser. Press CTRL + C in the terminal to stop the app.
 
-# Exiting the Application
-5. Hold CTRL + C to exit the application
+Password requirements
 
-# Running the Tests 
-We use **pytest** for automated testing. The tests use a temporary in-memory database, so they never change the real `wardrobe.db`.
+To create an account, passwords must:
 
+Be at least 8 characters long
+Include at least one uppercase letter
+Include at least one number
+Include at least one special character (for example: ! @ # $)
 
+If a password is missing one of these, the app explains what is missing and does not create the account.
 
-From the project folder, run:
+Running the tests
 
-```
+The tests use a temporary in-memory database, so they never change your real data. From the project folder, run:
+
 python -m pytest
-```
-**Note:** If you get an error about `hashlib` and `scrypt`, your computer is using an older version of Python. Run the tests with `python3 -m pytest` instead.
 
-### IMPORTANT: All tests are documented in docs/tests.md
+If you get an error about hashlib and scrypt, your computer is using an older version of Python. Run python3 -m pytest instead.
 
-## Demonstration Videos
-Development Checkpoint 1 Video Link: https://youtu.be/nW2ewNMkM2I
+All tests are documented in docs/tests.md.
 
-Development Checkpoint 2 Video Link: https://youtu.be/kdhmdWwFE00
+Project videos
+Development Checkpoint 1
+Development Checkpoint 2
+User documentation
+Technical documentation
 
-User Documentation Video Link: https://youtu.be/HdBQLAUwN5I
+Timestamps are in each video's description.
 
-Technical Documentation Video Link: https://youtu.be/BjcnIjoSNg0
+AI disclosure
 
-Note: Timestamps are found in the youtube videos description.
-
-## Disclaimer
-Claude and Copilot were used to help stylize the application and help figure out how tests would apply to our project.
+Claude and GitHub Copilot were used to help style the application and to help plan how tests would apply to our project.
